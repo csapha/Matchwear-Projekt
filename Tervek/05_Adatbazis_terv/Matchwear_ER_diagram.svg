@@ -1,0 +1,510 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="1010" viewBox="0 0 1880 1010" font-family="Arial, Helvetica, sans-serif" fill="#111"><rect width="1880" height="1010" fill="#ffffff"/><text x="1860" y="994" text-anchor="end" font-size="13" fill="#555">Matchwear adatbázis terv (ER diagram)</text><path d="M 60.0 383.5 L 40.0 383.5 L 40.0 71.5 L 60.0 71.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 48 383.5 L 60 377.5 M 48 383.5 L 60 389.5 M 48 383.5 L 60 383.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="44" y1="377.5" x2="44" y2="389.5" stroke="#444" stroke-width="1.2"/>
+<line x1="54" y1="65.5" x2="54" y2="77.5" stroke="#444" stroke-width="1.2"/>
+<line x1="50" y1="65.5" x2="50" y2="77.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 60.0 610.5 L 28.0 610.5 L 28.0 231.5 L 60.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 48 610.5 L 60 604.5 M 48 610.5 L 60 616.5 M 48 610.5 L 60 610.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="44" y1="604.5" x2="44" y2="616.5" stroke="#444" stroke-width="1.2"/>
+<line x1="54" y1="225.5" x2="54" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="50" y1="225.5" x2="50" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 440.0 90.5 L 332.0 90.5 L 332.0 231.5 L 310.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 428 90.5 L 440 84.5 M 428 90.5 L 440 96.5 M 428 90.5 L 440 90.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="424" y1="84.5" x2="424" y2="96.5" stroke="#444" stroke-width="1.2"/>
+<line x1="316" y1="225.5" x2="316" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="320" y1="225.5" x2="320" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 690.0 109.5 L 712.0 109.5 L 712.0 231.5 L 820.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 702 109.5 L 690 103.5 M 702 109.5 L 690 115.5 M 702 109.5 L 690 109.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="706" y1="103.5" x2="706" y2="115.5" stroke="#444" stroke-width="1.2"/>
+<line x1="814" y1="225.5" x2="814" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="810" y1="225.5" x2="810" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 440.0 250.5 L 345.0 250.5 L 345.0 231.5 L 310.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 428 250.5 L 440 244.5 M 428 250.5 L 440 256.5 M 428 250.5 L 440 250.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="424" y1="244.5" x2="424" y2="256.5" stroke="#444" stroke-width="1.2"/>
+<line x1="316" y1="225.5" x2="316" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="320" y1="225.5" x2="320" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 690.0 269.5 L 725.0 269.5 L 725.0 231.5 L 820.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 702 269.5 L 690 263.5 M 702 269.5 L 690 275.5 M 702 269.5 L 690 269.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="706" y1="263.5" x2="706" y2="275.5" stroke="#444" stroke-width="1.2"/>
+<line x1="814" y1="225.5" x2="814" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="810" y1="225.5" x2="810" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 440.0 450.5 L 358.0 450.5 L 358.0 231.5 L 310.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 428 450.5 L 440 444.5 M 428 450.5 L 440 456.5 M 428 450.5 L 440 450.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="424" y1="444.5" x2="424" y2="456.5" stroke="#444" stroke-width="1.2"/>
+<line x1="316" y1="225.5" x2="316" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="320" y1="225.5" x2="320" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 690.0 469.5 L 738.0 469.5 L 738.0 231.5 L 820.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 702 469.5 L 690 463.5 M 702 469.5 L 690 475.5 M 702 469.5 L 690 469.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="706" y1="463.5" x2="706" y2="475.5" stroke="#444" stroke-width="1.2"/>
+<line x1="814" y1="225.5" x2="814" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="810" y1="225.5" x2="810" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 690.0 488.5 L 751.0 488.5 L 751.0 871.5 L 820.0 871.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 702 488.5 L 690 482.5 M 702 488.5 L 690 494.5 M 702 488.5 L 690 488.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="706" y1="482.5" x2="706" y2="494.5" stroke="#444" stroke-width="1.2"/>
+<line x1="814" y1="865.5" x2="814" y2="877.5" stroke="#444" stroke-width="1.2"/>
+<line x1="810" y1="865.5" x2="810" y2="877.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 440.0 730.5 L 371.0 730.5 L 371.0 231.5 L 310.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 428 730.5 L 440 724.5 M 428 730.5 L 440 736.5 M 428 730.5 L 440 730.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="424" y1="724.5" x2="424" y2="736.5" stroke="#444" stroke-width="1.2"/>
+<line x1="316" y1="225.5" x2="316" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="320" y1="225.5" x2="320" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 440.0 749.5 L 384.0 749.5 L 384.0 591.5 L 310.0 591.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 428 749.5 L 440 743.5 M 428 749.5 L 440 755.5 M 428 749.5 L 440 749.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="424" y1="743.5" x2="424" y2="755.5" stroke="#444" stroke-width="1.2"/>
+<line x1="316" y1="585.5" x2="316" y2="597.5" stroke="#444" stroke-width="1.2"/>
+<line x1="320" y1="585.5" x2="320" y2="597.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 440.0 768.5 L 397.0 768.5 L 397.0 851.5 L 310.0 851.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 428 768.5 L 440 762.5 M 428 768.5 L 440 774.5 M 428 768.5 L 440 768.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="424" y1="762.5" x2="424" y2="774.5" stroke="#444" stroke-width="1.2"/>
+<line x1="316" y1="845.5" x2="316" y2="857.5" stroke="#444" stroke-width="1.2"/>
+<line x1="320" y1="845.5" x2="320" y2="857.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 820.0 610.5 L 764.0 610.5 L 764.0 711.5 L 690.0 711.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 808 610.5 L 820 604.5 M 808 610.5 L 820 616.5 M 808 610.5 L 820 610.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="804" y1="604.5" x2="804" y2="616.5" stroke="#444" stroke-width="1.2"/>
+<line x1="696" y1="705.5" x2="696" y2="717.5" stroke="#444" stroke-width="1.2"/>
+<line x1="700" y1="705.5" x2="700" y2="717.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 1070.0 629.5 L 1088.0 629.5 L 1088.0 231.5 L 1070.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 1082 629.5 L 1070 623.5 M 1082 629.5 L 1070 635.5 M 1082 629.5 L 1070 629.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="1086" y1="623.5" x2="1086" y2="635.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1076" y1="225.5" x2="1076" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1080" y1="225.5" x2="1080" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 1070.0 648.5 L 1100.0 648.5 L 1100.0 871.5 L 1070.0 871.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 1082 648.5 L 1070 642.5 M 1082 648.5 L 1070 654.5 M 1082 648.5 L 1070 648.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="1086" y1="642.5" x2="1086" y2="654.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1076" y1="865.5" x2="1076" y2="877.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1080" y1="865.5" x2="1080" y2="877.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 1070.0 250.5 L 1092.0 250.5 L 1092.0 191.5 L 1200.0 191.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 1082 250.5 L 1070 244.5 M 1082 250.5 L 1070 256.5 M 1082 250.5 L 1070 250.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="1086" y1="244.5" x2="1086" y2="256.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1194" y1="185.5" x2="1194" y2="197.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1190" y1="185.5" x2="1190" y2="197.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 1070.0 269.5 L 1105.0 269.5 L 1105.0 71.5 L 1200.0 71.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 1082 269.5 L 1070 263.5 M 1082 269.5 L 1070 275.5 M 1082 269.5 L 1070 269.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="1086" y1="263.5" x2="1086" y2="275.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1194" y1="65.5" x2="1194" y2="77.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1190" y1="65.5" x2="1190" y2="77.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 1450.0 210.5 L 1472.0 210.5 L 1472.0 191.5 L 1580.0 191.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 1462 210.5 L 1450 204.5 M 1462 210.5 L 1450 216.5 M 1462 210.5 L 1450 210.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="1466" y1="204.5" x2="1466" y2="216.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1574" y1="185.5" x2="1574" y2="197.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1570" y1="185.5" x2="1570" y2="197.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 1200.0 370.5 L 1118.0 370.5 L 1118.0 231.5 L 1070.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 1188 370.5 L 1200 364.5 M 1188 370.5 L 1200 376.5 M 1188 370.5 L 1200 370.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="1184" y1="364.5" x2="1184" y2="376.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1076" y1="225.5" x2="1076" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1080" y1="225.5" x2="1080" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 1200.0 530.5 L 1131.0 530.5 L 1131.0 231.5 L 1070.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 1188 530.5 L 1200 524.5 M 1188 530.5 L 1200 536.5 M 1188 530.5 L 1200 530.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="1184" y1="524.5" x2="1184" y2="536.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1076" y1="225.5" x2="1076" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1080" y1="225.5" x2="1080" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 1200.0 710.5 L 1144.0 710.5 L 1144.0 231.5 L 1070.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 1188 710.5 L 1200 704.5 M 1188 710.5 L 1200 716.5 M 1188 710.5 L 1200 710.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="1184" y1="704.5" x2="1184" y2="716.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1076" y1="225.5" x2="1076" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1080" y1="225.5" x2="1080" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 1200.0 729.5 L 1157.0 729.5 L 1157.0 871.5 L 1070.0 871.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 1188 729.5 L 1200 723.5 M 1188 729.5 L 1200 735.5 M 1188 729.5 L 1200 729.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="1184" y1="723.5" x2="1184" y2="735.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1076" y1="865.5" x2="1076" y2="877.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1080" y1="865.5" x2="1080" y2="877.5" stroke="#444" stroke-width="1.2"/>
+<path d="M 1200.0 850.5 L 1170.0 850.5 L 1170.0 231.5 L 1070.0 231.5" fill="none" stroke="#444" stroke-width="1.2"/>
+<path d="M 1188 850.5 L 1200 844.5 M 1188 850.5 L 1200 856.5 M 1188 850.5 L 1200 850.5" stroke="#444" stroke-width="1.2" fill="none"/>
+<line x1="1184" y1="844.5" x2="1184" y2="856.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1076" y1="225.5" x2="1076" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<line x1="1080" y1="225.5" x2="1080" y2="237.5" stroke="#444" stroke-width="1.2"/>
+<rect x="60" y="40" width="250" height="60" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="60" y="40" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="61" y="56" width="248" height="6" fill="#e8edf3"/>
+<line x1="60" y1="62" x2="310" y2="62" stroke="#222" stroke-width="1.2"/>
+<text x="185.0" y="55" text-anchor="middle" font-weight="bold" font-size="12.5">user_roles</text>
+<line x1="92" y1="62" x2="92" y2="100" stroke="#222" stroke-width="1"/>
+<line x1="210" y1="62" x2="210" y2="100" stroke="#222" stroke-width="1"/>
+<text x="76.0" y="75.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="100" y="75.5" font-size="11.5">id</text>
+<text x="218" y="75.5" font-size="11.5">TINYINT</text>
+<text x="100" y="94.5" font-size="11.5">role_name</text>
+<text x="218" y="94.5" font-size="11.5">VARCHAR(50)</text>
+<rect x="60" y="200" width="250" height="231" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="60" y="200" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="61" y="216" width="248" height="6" fill="#e8edf3"/>
+<line x1="60" y1="222" x2="310" y2="222" stroke="#222" stroke-width="1.2"/>
+<text x="185.0" y="215" text-anchor="middle" font-weight="bold" font-size="12.5">users</text>
+<line x1="92" y1="222" x2="92" y2="431" stroke="#222" stroke-width="1"/>
+<line x1="210" y1="222" x2="210" y2="431" stroke="#222" stroke-width="1"/>
+<text x="76.0" y="235.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="100" y="235.5" font-size="11.5">id</text>
+<text x="218" y="235.5" font-size="11.5">INT</text>
+<text x="100" y="254.5" font-size="11.5">username</text>
+<text x="218" y="254.5" font-size="11.5">VARCHAR(50)</text>
+<text x="100" y="273.5" font-size="11.5">first_name</text>
+<text x="218" y="273.5" font-size="11.5">VARCHAR(50)</text>
+<text x="100" y="292.5" font-size="11.5">last_name</text>
+<text x="218" y="292.5" font-size="11.5">VARCHAR(50)</text>
+<text x="100" y="311.5" font-size="11.5">email</text>
+<text x="218" y="311.5" font-size="11.5">VARCHAR(100)</text>
+<text x="100" y="330.5" font-size="11.5">password_hash</text>
+<text x="218" y="330.5" font-size="11.5">CHAR(60)</text>
+<text x="100" y="349.5" font-size="11.5">phone</text>
+<text x="218" y="349.5" font-size="11.5">VARCHAR(20)</text>
+<text x="100" y="368.5" font-size="11.5">language</text>
+<text x="218" y="368.5" font-size="11.5">CHAR(2)</text>
+<text x="76.0" y="387.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="100" y="387.5" font-size="11.5">role_id</text>
+<text x="218" y="387.5" font-size="11.5">TINYINT</text>
+<text x="100" y="406.5" font-size="11.5">is_banned</text>
+<text x="218" y="406.5" font-size="11.5">BOOLEAN</text>
+<text x="100" y="425.5" font-size="11.5">created_at</text>
+<text x="218" y="425.5" font-size="11.5">DATETIME</text>
+<rect x="60" y="560" width="250" height="136" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="60" y="560" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="61" y="576" width="248" height="6" fill="#e8edf3"/>
+<line x1="60" y1="582" x2="310" y2="582" stroke="#222" stroke-width="1.2"/>
+<text x="185.0" y="575" text-anchor="middle" font-weight="bold" font-size="12.5">addresses</text>
+<line x1="92" y1="582" x2="92" y2="696" stroke="#222" stroke-width="1"/>
+<line x1="210" y1="582" x2="210" y2="696" stroke="#222" stroke-width="1"/>
+<text x="76.0" y="595.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="100" y="595.5" font-size="11.5">id</text>
+<text x="218" y="595.5" font-size="11.5">INT</text>
+<text x="76.0" y="614.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="100" y="614.5" font-size="11.5">user_id</text>
+<text x="218" y="614.5" font-size="11.5">INT</text>
+<text x="100" y="633.5" font-size="11.5">zip_code</text>
+<text x="218" y="633.5" font-size="11.5">CHAR(4)</text>
+<text x="100" y="652.5" font-size="11.5">city</text>
+<text x="218" y="652.5" font-size="11.5">VARCHAR(100)</text>
+<text x="100" y="671.5" font-size="11.5">street</text>
+<text x="218" y="671.5" font-size="11.5">VARCHAR(150)</text>
+<text x="100" y="690.5" font-size="11.5">is_default</text>
+<text x="218" y="690.5" font-size="11.5">BOOLEAN</text>
+<rect x="60" y="820" width="250" height="60" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="60" y="820" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="61" y="836" width="248" height="6" fill="#e8edf3"/>
+<line x1="60" y1="842" x2="310" y2="842" stroke="#222" stroke-width="1.2"/>
+<text x="185.0" y="835" text-anchor="middle" font-weight="bold" font-size="12.5">order_status</text>
+<line x1="92" y1="842" x2="92" y2="880" stroke="#222" stroke-width="1"/>
+<line x1="210" y1="842" x2="210" y2="880" stroke="#222" stroke-width="1"/>
+<text x="76.0" y="855.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="100" y="855.5" font-size="11.5">id</text>
+<text x="218" y="855.5" font-size="11.5">TINYINT</text>
+<text x="100" y="874.5" font-size="11.5">status_name</text>
+<text x="218" y="874.5" font-size="11.5">VARCHAR(50)</text>
+<rect x="440" y="40" width="250" height="98" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="440" y="40" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="441" y="56" width="248" height="6" fill="#e8edf3"/>
+<line x1="440" y1="62" x2="690" y2="62" stroke="#222" stroke-width="1.2"/>
+<text x="565.0" y="55" text-anchor="middle" font-weight="bold" font-size="12.5">favorites</text>
+<line x1="472" y1="62" x2="472" y2="138" stroke="#222" stroke-width="1"/>
+<line x1="590" y1="62" x2="590" y2="138" stroke="#222" stroke-width="1"/>
+<text x="456.0" y="75.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="480" y="75.5" font-size="11.5">id</text>
+<text x="598" y="75.5" font-size="11.5">INT</text>
+<text x="456.0" y="94.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="480" y="94.5" font-size="11.5">user_id</text>
+<text x="598" y="94.5" font-size="11.5">INT</text>
+<text x="456.0" y="113.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="480" y="113.5" font-size="11.5">product_id</text>
+<text x="598" y="113.5" font-size="11.5">INT</text>
+<text x="480" y="132.5" font-size="11.5">created_at</text>
+<text x="598" y="132.5" font-size="11.5">DATETIME</text>
+<rect x="440" y="200" width="250" height="136" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="440" y="200" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="441" y="216" width="248" height="6" fill="#e8edf3"/>
+<line x1="440" y1="222" x2="690" y2="222" stroke="#222" stroke-width="1.2"/>
+<text x="565.0" y="215" text-anchor="middle" font-weight="bold" font-size="12.5">reviews</text>
+<line x1="472" y1="222" x2="472" y2="336" stroke="#222" stroke-width="1"/>
+<line x1="590" y1="222" x2="590" y2="336" stroke="#222" stroke-width="1"/>
+<text x="456.0" y="235.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="480" y="235.5" font-size="11.5">id</text>
+<text x="598" y="235.5" font-size="11.5">INT</text>
+<text x="456.0" y="254.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="480" y="254.5" font-size="11.5">user_id</text>
+<text x="598" y="254.5" font-size="11.5">INT</text>
+<text x="456.0" y="273.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="480" y="273.5" font-size="11.5">product_id</text>
+<text x="598" y="273.5" font-size="11.5">INT</text>
+<text x="480" y="292.5" font-size="11.5">rating</text>
+<text x="598" y="292.5" font-size="11.5">TINYINT</text>
+<text x="480" y="311.5" font-size="11.5">comment</text>
+<text x="598" y="311.5" font-size="11.5">TEXT</text>
+<text x="480" y="330.5" font-size="11.5">created_at</text>
+<text x="598" y="330.5" font-size="11.5">DATETIME</text>
+<rect x="440" y="400" width="250" height="212" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="440" y="400" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="441" y="416" width="248" height="6" fill="#e8edf3"/>
+<line x1="440" y1="422" x2="690" y2="422" stroke="#222" stroke-width="1.2"/>
+<text x="565.0" y="415" text-anchor="middle" font-weight="bold" font-size="12.5">cart_items</text>
+<line x1="472" y1="422" x2="472" y2="612" stroke="#222" stroke-width="1"/>
+<line x1="590" y1="422" x2="590" y2="612" stroke="#222" stroke-width="1"/>
+<text x="456.0" y="435.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="480" y="435.5" font-size="11.5">id</text>
+<text x="598" y="435.5" font-size="11.5">INT</text>
+<text x="456.0" y="454.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="480" y="454.5" font-size="11.5">user_id</text>
+<text x="598" y="454.5" font-size="11.5">INT</text>
+<text x="456.0" y="473.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="480" y="473.5" font-size="11.5">product_id</text>
+<text x="598" y="473.5" font-size="11.5">INT</text>
+<text x="456.0" y="492.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="480" y="492.5" font-size="11.5">size_id</text>
+<text x="598" y="492.5" font-size="11.5">TINYINT</text>
+<text x="480" y="511.5" font-size="11.5">quantity</text>
+<text x="598" y="511.5" font-size="11.5">TINYINT</text>
+<text x="480" y="530.5" font-size="11.5">print_name</text>
+<text x="598" y="530.5" font-size="11.5">VARCHAR(12)</text>
+<text x="480" y="549.5" font-size="11.5">print_number</text>
+<text x="598" y="549.5" font-size="11.5">TINYINT</text>
+<text x="480" y="568.5" font-size="11.5">print_color</text>
+<text x="598" y="568.5" font-size="11.5">CHAR(7)</text>
+<text x="480" y="587.5" font-size="11.5">print_font</text>
+<text x="598" y="587.5" font-size="11.5">VARCHAR(30)</text>
+<text x="480" y="606.5" font-size="11.5">added_at</text>
+<text x="598" y="606.5" font-size="11.5">DATETIME</text>
+<rect x="440" y="680" width="250" height="174" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="440" y="680" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="441" y="696" width="248" height="6" fill="#e8edf3"/>
+<line x1="440" y1="702" x2="690" y2="702" stroke="#222" stroke-width="1.2"/>
+<text x="565.0" y="695" text-anchor="middle" font-weight="bold" font-size="12.5">orders</text>
+<line x1="472" y1="702" x2="472" y2="854" stroke="#222" stroke-width="1"/>
+<line x1="590" y1="702" x2="590" y2="854" stroke="#222" stroke-width="1"/>
+<text x="456.0" y="715.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="480" y="715.5" font-size="11.5">id</text>
+<text x="598" y="715.5" font-size="11.5">INT</text>
+<text x="456.0" y="734.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="480" y="734.5" font-size="11.5">user_id</text>
+<text x="598" y="734.5" font-size="11.5">INT</text>
+<text x="456.0" y="753.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="480" y="753.5" font-size="11.5">address_id</text>
+<text x="598" y="753.5" font-size="11.5">INT</text>
+<text x="456.0" y="772.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="480" y="772.5" font-size="11.5">status_id</text>
+<text x="598" y="772.5" font-size="11.5">TINYINT</text>
+<text x="480" y="791.5" font-size="11.5">order_number</text>
+<text x="598" y="791.5" font-size="11.5">VARCHAR(20)</text>
+<text x="480" y="810.5" font-size="11.5">total_price</text>
+<text x="598" y="810.5" font-size="11.5">INT</text>
+<text x="480" y="829.5" font-size="11.5">payment_method</text>
+<text x="598" y="829.5" font-size="11.5">VARCHAR(20)</text>
+<text x="480" y="848.5" font-size="11.5">created_at</text>
+<text x="598" y="848.5" font-size="11.5">DATETIME</text>
+<rect x="820" y="200" width="250" height="155" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="820" y="200" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="821" y="216" width="248" height="6" fill="#e8edf3"/>
+<line x1="820" y1="222" x2="1070" y2="222" stroke="#222" stroke-width="1.2"/>
+<text x="945.0" y="215" text-anchor="middle" font-weight="bold" font-size="12.5">products</text>
+<line x1="852" y1="222" x2="852" y2="355" stroke="#222" stroke-width="1"/>
+<line x1="970" y1="222" x2="970" y2="355" stroke="#222" stroke-width="1"/>
+<text x="836.0" y="235.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="860" y="235.5" font-size="11.5">id</text>
+<text x="978" y="235.5" font-size="11.5">INT</text>
+<text x="836.0" y="254.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="860" y="254.5" font-size="11.5">team_id</text>
+<text x="978" y="254.5" font-size="11.5">SMALLINT</text>
+<text x="836.0" y="273.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="860" y="273.5" font-size="11.5">category_id</text>
+<text x="978" y="273.5" font-size="11.5">TINYINT</text>
+<text x="860" y="292.5" font-size="11.5">season</text>
+<text x="978" y="292.5" font-size="11.5">VARCHAR(9)</text>
+<text x="860" y="311.5" font-size="11.5">price</text>
+<text x="978" y="311.5" font-size="11.5">INT</text>
+<text x="860" y="330.5" font-size="11.5">is_active</text>
+<text x="978" y="330.5" font-size="11.5">BOOLEAN</text>
+<text x="860" y="349.5" font-size="11.5">created_at</text>
+<text x="978" y="349.5" font-size="11.5">DATETIME</text>
+<rect x="820" y="560" width="250" height="212" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="820" y="560" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="821" y="576" width="248" height="6" fill="#e8edf3"/>
+<line x1="820" y1="582" x2="1070" y2="582" stroke="#222" stroke-width="1.2"/>
+<text x="945.0" y="575" text-anchor="middle" font-weight="bold" font-size="12.5">order_items</text>
+<line x1="852" y1="582" x2="852" y2="772" stroke="#222" stroke-width="1"/>
+<line x1="970" y1="582" x2="970" y2="772" stroke="#222" stroke-width="1"/>
+<text x="836.0" y="595.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="860" y="595.5" font-size="11.5">id</text>
+<text x="978" y="595.5" font-size="11.5">INT</text>
+<text x="836.0" y="614.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="860" y="614.5" font-size="11.5">order_id</text>
+<text x="978" y="614.5" font-size="11.5">INT</text>
+<text x="836.0" y="633.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="860" y="633.5" font-size="11.5">product_id</text>
+<text x="978" y="633.5" font-size="11.5">INT</text>
+<text x="836.0" y="652.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="860" y="652.5" font-size="11.5">size_id</text>
+<text x="978" y="652.5" font-size="11.5">TINYINT</text>
+<text x="860" y="671.5" font-size="11.5">quantity</text>
+<text x="978" y="671.5" font-size="11.5">TINYINT</text>
+<text x="860" y="690.5" font-size="11.5">unit_price</text>
+<text x="978" y="690.5" font-size="11.5">INT</text>
+<text x="860" y="709.5" font-size="11.5">print_name</text>
+<text x="978" y="709.5" font-size="11.5">VARCHAR(12)</text>
+<text x="860" y="728.5" font-size="11.5">print_number</text>
+<text x="978" y="728.5" font-size="11.5">TINYINT</text>
+<text x="860" y="747.5" font-size="11.5">print_color</text>
+<text x="978" y="747.5" font-size="11.5">CHAR(7)</text>
+<text x="860" y="766.5" font-size="11.5">print_font</text>
+<text x="978" y="766.5" font-size="11.5">VARCHAR(30)</text>
+<rect x="820" y="840" width="250" height="60" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="820" y="840" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="821" y="856" width="248" height="6" fill="#e8edf3"/>
+<line x1="820" y1="862" x2="1070" y2="862" stroke="#222" stroke-width="1.2"/>
+<text x="945.0" y="855" text-anchor="middle" font-weight="bold" font-size="12.5">sizes</text>
+<line x1="852" y1="862" x2="852" y2="900" stroke="#222" stroke-width="1"/>
+<line x1="970" y1="862" x2="970" y2="900" stroke="#222" stroke-width="1"/>
+<text x="836.0" y="875.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="860" y="875.5" font-size="11.5">id</text>
+<text x="978" y="875.5" font-size="11.5">TINYINT</text>
+<text x="860" y="894.5" font-size="11.5">size_name</text>
+<text x="978" y="894.5" font-size="11.5">VARCHAR(5)</text>
+<rect x="1200" y="40" width="250" height="60" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="1200" y="40" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="1201" y="56" width="248" height="6" fill="#e8edf3"/>
+<line x1="1200" y1="62" x2="1450" y2="62" stroke="#222" stroke-width="1.2"/>
+<text x="1325.0" y="55" text-anchor="middle" font-weight="bold" font-size="12.5">categories</text>
+<line x1="1232" y1="62" x2="1232" y2="100" stroke="#222" stroke-width="1"/>
+<line x1="1350" y1="62" x2="1350" y2="100" stroke="#222" stroke-width="1"/>
+<text x="1216.0" y="75.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="1240" y="75.5" font-size="11.5">id</text>
+<text x="1358" y="75.5" font-size="11.5">TINYINT</text>
+<text x="1240" y="94.5" font-size="11.5">name</text>
+<text x="1358" y="94.5" font-size="11.5">VARCHAR(50)</text>
+<rect x="1200" y="160" width="250" height="98" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="1200" y="160" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="1201" y="176" width="248" height="6" fill="#e8edf3"/>
+<line x1="1200" y1="182" x2="1450" y2="182" stroke="#222" stroke-width="1.2"/>
+<text x="1325.0" y="175" text-anchor="middle" font-weight="bold" font-size="12.5">teams</text>
+<line x1="1232" y1="182" x2="1232" y2="258" stroke="#222" stroke-width="1"/>
+<line x1="1350" y1="182" x2="1350" y2="258" stroke="#222" stroke-width="1"/>
+<text x="1216.0" y="195.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="1240" y="195.5" font-size="11.5">id</text>
+<text x="1358" y="195.5" font-size="11.5">SMALLINT</text>
+<text x="1216.0" y="214.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="1240" y="214.5" font-size="11.5">league_id</text>
+<text x="1358" y="214.5" font-size="11.5">TINYINT</text>
+<text x="1240" y="233.5" font-size="11.5">name</text>
+<text x="1358" y="233.5" font-size="11.5">VARCHAR(100)</text>
+<text x="1240" y="252.5" font-size="11.5">logo_path</text>
+<text x="1358" y="252.5" font-size="11.5">VARCHAR(255)</text>
+<rect x="1200" y="320" width="250" height="98" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="1200" y="320" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="1201" y="336" width="248" height="6" fill="#e8edf3"/>
+<line x1="1200" y1="342" x2="1450" y2="342" stroke="#222" stroke-width="1.2"/>
+<text x="1325.0" y="335" text-anchor="middle" font-weight="bold" font-size="12.5">product_images</text>
+<line x1="1232" y1="342" x2="1232" y2="418" stroke="#222" stroke-width="1"/>
+<line x1="1350" y1="342" x2="1350" y2="418" stroke="#222" stroke-width="1"/>
+<text x="1216.0" y="355.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="1240" y="355.5" font-size="11.5">id</text>
+<text x="1358" y="355.5" font-size="11.5">INT</text>
+<text x="1216.0" y="374.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="1240" y="374.5" font-size="11.5">product_id</text>
+<text x="1358" y="374.5" font-size="11.5">INT</text>
+<text x="1240" y="393.5" font-size="11.5">file_path</text>
+<text x="1358" y="393.5" font-size="11.5">VARCHAR(255)</text>
+<text x="1240" y="412.5" font-size="11.5">sort_order</text>
+<text x="1358" y="412.5" font-size="11.5">TINYINT</text>
+<rect x="1200" y="480" width="250" height="98" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="1200" y="480" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="1201" y="496" width="248" height="6" fill="#e8edf3"/>
+<line x1="1200" y1="502" x2="1450" y2="502" stroke="#222" stroke-width="1.2"/>
+<text x="1325.0" y="495" text-anchor="middle" font-weight="bold" font-size="12.5">models_3d</text>
+<line x1="1232" y1="502" x2="1232" y2="578" stroke="#222" stroke-width="1"/>
+<line x1="1350" y1="502" x2="1350" y2="578" stroke="#222" stroke-width="1"/>
+<text x="1216.0" y="515.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="1240" y="515.5" font-size="11.5">id</text>
+<text x="1358" y="515.5" font-size="11.5">INT</text>
+<text x="1216.0" y="534.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="1240" y="534.5" font-size="11.5">product_id</text>
+<text x="1358" y="534.5" font-size="11.5">INT</text>
+<text x="1240" y="553.5" font-size="11.5">model_path</text>
+<text x="1358" y="553.5" font-size="11.5">VARCHAR(255)</text>
+<text x="1240" y="572.5" font-size="11.5">uploaded_at</text>
+<text x="1358" y="572.5" font-size="11.5">DATETIME</text>
+<rect x="1200" y="660" width="250" height="98" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="1200" y="660" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="1201" y="676" width="248" height="6" fill="#e8edf3"/>
+<line x1="1200" y1="682" x2="1450" y2="682" stroke="#222" stroke-width="1.2"/>
+<text x="1325.0" y="675" text-anchor="middle" font-weight="bold" font-size="12.5">product_stock</text>
+<line x1="1232" y1="682" x2="1232" y2="758" stroke="#222" stroke-width="1"/>
+<line x1="1350" y1="682" x2="1350" y2="758" stroke="#222" stroke-width="1"/>
+<text x="1216.0" y="695.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="1240" y="695.5" font-size="11.5">id</text>
+<text x="1358" y="695.5" font-size="11.5">INT</text>
+<text x="1216.0" y="714.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="1240" y="714.5" font-size="11.5">product_id</text>
+<text x="1358" y="714.5" font-size="11.5">INT</text>
+<text x="1216.0" y="733.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="1240" y="733.5" font-size="11.5">size_id</text>
+<text x="1358" y="733.5" font-size="11.5">TINYINT</text>
+<text x="1240" y="752.5" font-size="11.5">quantity</text>
+<text x="1358" y="752.5" font-size="11.5">SMALLINT</text>
+<rect x="1580" y="300" width="250" height="98" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="1580" y="300" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="1581" y="316" width="248" height="6" fill="#e8edf3"/>
+<line x1="1580" y1="322" x2="1830" y2="322" stroke="#222" stroke-width="1.2"/>
+<text x="1705.0" y="315" text-anchor="middle" font-weight="bold" font-size="12.5">banned_words</text>
+<line x1="1612" y1="322" x2="1612" y2="398" stroke="#222" stroke-width="1"/>
+<line x1="1730" y1="322" x2="1730" y2="398" stroke="#222" stroke-width="1"/>
+<text x="1596.0" y="335.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="1620" y="335.5" font-size="11.5">id</text>
+<text x="1738" y="335.5" font-size="11.5">INT</text>
+<text x="1620" y="354.5" font-size="11.5">word</text>
+<text x="1738" y="354.5" font-size="11.5">VARCHAR(50)</text>
+<text x="1620" y="373.5" font-size="11.5">lang</text>
+<text x="1738" y="373.5" font-size="11.5">CHAR(2)</text>
+<text x="1620" y="392.5" font-size="11.5">created_at</text>
+<text x="1738" y="392.5" font-size="11.5">DATETIME</text>
+<rect x="1200" y="800" width="250" height="117" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="1200" y="800" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="1201" y="816" width="248" height="6" fill="#e8edf3"/>
+<line x1="1200" y1="822" x2="1450" y2="822" stroke="#222" stroke-width="1.2"/>
+<text x="1325.0" y="815" text-anchor="middle" font-weight="bold" font-size="12.5">product_translations</text>
+<line x1="1232" y1="822" x2="1232" y2="917" stroke="#222" stroke-width="1"/>
+<line x1="1350" y1="822" x2="1350" y2="917" stroke="#222" stroke-width="1"/>
+<text x="1216.0" y="835.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="1240" y="835.5" font-size="11.5">id</text>
+<text x="1358" y="835.5" font-size="11.5">INT</text>
+<text x="1216.0" y="854.5" text-anchor="middle" font-size="11" font-weight="bold">FK</text>
+<text x="1240" y="854.5" font-size="11.5">product_id</text>
+<text x="1358" y="854.5" font-size="11.5">INT</text>
+<text x="1240" y="873.5" font-size="11.5">lang</text>
+<text x="1358" y="873.5" font-size="11.5">CHAR(2)</text>
+<text x="1240" y="892.5" font-size="11.5">name</text>
+<text x="1358" y="892.5" font-size="11.5">VARCHAR(150)</text>
+<text x="1240" y="911.5" font-size="11.5">description</text>
+<text x="1358" y="911.5" font-size="11.5">TEXT</text>
+<rect x="1580" y="160" width="250" height="79" rx="5" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="1580" y="160" width="250" height="22" rx="5" fill="#e8edf3" stroke="#222" stroke-width="1.4"/>
+<rect x="1581" y="176" width="248" height="6" fill="#e8edf3"/>
+<line x1="1580" y1="182" x2="1830" y2="182" stroke="#222" stroke-width="1.2"/>
+<text x="1705.0" y="175" text-anchor="middle" font-weight="bold" font-size="12.5">leagues</text>
+<line x1="1612" y1="182" x2="1612" y2="239" stroke="#222" stroke-width="1"/>
+<line x1="1730" y1="182" x2="1730" y2="239" stroke="#222" stroke-width="1"/>
+<text x="1596.0" y="195.5" text-anchor="middle" font-size="11" font-weight="bold">PK</text>
+<text x="1620" y="195.5" font-size="11.5">id</text>
+<text x="1738" y="195.5" font-size="11.5">TINYINT</text>
+<text x="1620" y="214.5" font-size="11.5">name</text>
+<text x="1738" y="214.5" font-size="11.5">VARCHAR(100)</text>
+<text x="1620" y="233.5" font-size="11.5">country</text>
+<text x="1738" y="233.5" font-size="11.5">VARCHAR(50)</text>
+<line x1="1560" y1="712.0" x2="1450" y2="748.5" stroke="#666" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1560" y="690" width="220" height="44" fill="#fffbe6" stroke="#999" stroke-width="1"/>
+<text x="1670.0" y="710" text-anchor="middle" font-size="11" fill="#333">Trigger: rendelés leadásakor</text>
+<text x="1670.0" y="725" text-anchor="middle" font-size="11" fill="#333">csökken a készlet</text>
+<line x1="310" y1="472.0" x2="440" y2="324" stroke="#666" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="60" y="450" width="250" height="44" fill="#fffbe6" stroke="#999" stroke-width="1"/>
+<text x="185.0" y="470" text-anchor="middle" font-size="11" fill="#333">Egy felhasználó egy mezt</text>
+<text x="185.0" y="485" text-anchor="middle" font-size="11" fill="#333">csak egyszer értékelhet</text>
+<line x1="310" y1="942.0" x2="440" y2="834" stroke="#666" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="60" y="920" width="250" height="44" fill="#fffbe6" stroke="#999" stroke-width="1"/>
+<text x="185.0" y="940" text-anchor="middle" font-size="11" fill="#333">Rendelés után a felhasználó</text>
+<text x="185.0" y="955" text-anchor="middle" font-size="11" fill="#333">kosár tételei törlődnek</text>
+<line x1="1560" y1="492.0" x2="1450" y2="520" stroke="#666" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1560" y="470" width="220" height="44" fill="#fffbe6" stroke="#999" stroke-width="1"/>
+<text x="1670.0" y="490" text-anchor="middle" font-size="11" fill="#333">A 3D modell .glb fájl,</text>
+<text x="1670.0" y="505" text-anchor="middle" font-size="11" fill="#333">egy mezhez egy modell tartozik</text>
+<line x1="1560" y1="852.0" x2="1450" y2="850" stroke="#666" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1560" y="830" width="250" height="44" fill="#fffbe6" stroke="#999" stroke-width="1"/>
+<text x="1685.0" y="850" text-anchor="middle" font-size="11" fill="#333">Minden mezhez egy angol (en)</text>
+<text x="1685.0" y="865" text-anchor="middle" font-size="11" fill="#333">és egy magyar (hu) sor tartozik</text>
+<line x1="1830" y1="432.0" x2="1705.0" y2="398" stroke="#666" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="1580" y="410" width="250" height="44" fill="#fffbe6" stroke="#999" stroke-width="1"/>
+<text x="1705.0" y="430" text-anchor="middle" font-size="11" fill="#333">Ezzel ellenőrzi a backend a feliratot,</text>
+<text x="1705.0" y="445" text-anchor="middle" font-size="11" fill="#333">a felhasználónevet és az értékelést</text></svg>

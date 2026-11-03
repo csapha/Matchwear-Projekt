@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matchwear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="fejlec">
+        <div class="fejlec-belso">
+            <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+            <a href="#home" class="logo">MATCH<b>WEAR</b></a>
+            <nav class="menu" id="menu">
+                <a href="#home" data-nav="home" data-i18n="nav_home"></a>
+                <a href="#shirts" data-nav="shirts" data-i18n="nav_shirts"></a>
+                <a href="#editor/2" data-nav="editor" data-i18n="nav_3d"></a>
+            </nav>
+            <div class="kereso">
+                <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="text" id="kereso" data-i18n-ph="search_ph">
+            </div>
+            <div class="nyelv" id="nyelvvalto">
+                <button data-lang="en">EN</button><span></span><button data-lang="hu">HU</button>
+            </div>
+            <a href="#cart" class="kosar-ikon" aria-label="Cart">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 4h3l2.5 11h10l2-8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg>
+                <span class="kosar-szam" id="kosarSzam">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main id="oldal"></main>
+
+    <footer class="lablec">
+        <div class="lablec-belso">
+            <div class="logo kicsi">MATCH<b>WEAR</b></div>
+            <p class="halvany">Kovács Csaba, Lauly Levente, Gondoss Balázs</p>
+        </div>
+    </footer>
+
+    <div class="uzenet" id="uzenet"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="js/adatok.js"></script>
+    <script src="js/mez3d.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
