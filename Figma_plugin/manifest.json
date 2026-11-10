@@ -1,0 +1,9 @@
+{
+  "name": "Matchwear terv generátor",
+  "id": "matchwear-terv-generator",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}
