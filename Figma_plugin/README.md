@@ -34,7 +34,7 @@ Vásárlás útvonala: Főoldal → Terméklista → Termékoldal → 3D szerkes
 ## Futtatás
 
 1. Figma asztali app → új, **üres** Design fájl (a jobb felső **Design** gomb).
-2. Jobb klikk a vásznon → **Plugins → Development → Matchwear terv generátor**.
+2. Jobb klikk a vásznon → **Plugins → Development → Matchwear terv generátor → Terv generálása**.
    - Ha még nincs importálva: **Plugins → Development → Import plugin from manifest…**, majd válaszd ki a `Figma_plugin/manifest.json` fájlt.
 3. Kb. egy perc, a végén alul megjelenik: „Kész!”
 
@@ -49,4 +49,7 @@ A plugin nem fut le olyan fájlban, amelyben már benne van a terv. Ilyenkor nyi
 ## Beadás és exportálás
 
 - **Link:** **Share** → „Anyone with the link” → **can view** → **Copy link**. Present módban a **Share prototype** a kattintható változat linkje.
-- **SVG / PNG / PDF:** jelöld ki a képernyő(ke)t → jobb oldali panel alján **Export +** → válaszd az **SVG**-t (vagy PNG-t / PDF-et) → **Export**.
+- **SVG (mind egyszerre):** jobb klikk a vásznon → **Plugins → Development → Matchwear terv generátor → SVG export (zip)** → **ZIP letöltése**. A `Matchwear_latvanyterv_svg.zip` a Letöltések mappába kerül, benne `design_rendszer`, `desktop` és `mobil` mappák. Ez a menüpont a régi, ikonos oldalneveket is kijavítja.
+- **Egyenként (SVG / PNG / PDF):** jelöld ki a képernyő(ke)t → jobb oldali panel alján **Export +** → formátum → **Export**.
+
+Ha a menüben nem jelenik meg a két új menüpont, importáld újra a `manifest.json`-t (**Plugins → Development → Import plugin from manifest…**).

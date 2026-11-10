@@ -1572,8 +1572,37 @@ function elrendez(lap, keretek, oszlop, dx, dy) {
   });
 }
 
+// ---------- SVG export ----------
+
+function fajlnev(s) {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+}
+
+async function svgExport() {
+  const oldalak = [[DS_NEV, 'design_rendszer'], [DESKTOP_NEV, 'desktop'], [MOBIL_NEV, 'mobil']];
+  const fajlok = [];
+  for (const [nev, mappa] of oldalak) {
+    const lap = figma.root.children.find(p => p.name.indexOf(nev) >= 0);
+    if (!lap) continue;
+    if (lap.name !== nev) lap.name = nev; // régi, ikonos oldalnév javítása
+    await lap.loadAsync();
+    for (const n of lap.children) {
+      if (n.visible === false || n.type !== 'FRAME') continue;
+      figma.notify('Export: ' + n.name, { timeout: 800 });
+      const bytes = await n.exportAsync({ format: 'SVG' });
+      fajlok.push({ nev: 'Matchwear_latvanyterv_svg/' + mappa + '/' + fajlnev(n.name) + '.svg', bytes });
+    }
+  }
+  if (!fajlok.length) {
+    figma.closePlugin('Nem találtam a Matchwear képernyőket. Előbb futtasd a „Terv generálása” menüpontot.');
+    return;
+  }
+  figma.showUI(__html__, { width: 320, height: 170, title: 'Matchwear SVG export' });
+  figma.ui.postMessage({ fajlok });
+}
+
 async function main() {
-  if (figma.root.children.some(p => p.name === DESKTOP_NEV)) {
+  if (figma.root.children.some(p => p.name.indexOf(DESKTOP_NEV) >= 0)) {
     figma.closePlugin('Ez a fájl már tartalmazza a Matchwear tervet. Futtasd egy új, üres Figma fájlban.');
     return;
   }
@@ -1620,7 +1649,7 @@ async function main() {
     (CSALAD === 'Inter' ? ' – Montserrat nem volt elérhető, Inter lett' : '') + '.');
 }
 
-main().catch(e => {
+(figma.command === 'svg' ? svgExport() : main()).catch(e => {
   console.error(e);
   figma.closePlugin('Hiba: ' + (e && e.message ? e.message : e));
 });

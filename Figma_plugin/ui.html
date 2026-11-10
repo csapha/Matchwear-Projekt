@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font-family: Inter, Arial, sans-serif; font-size: 13px; margin: 16px; color: #1A1A1A; }
+  h1 { font-size: 15px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; color: #6B7280; }
+  button { width: 100%; height: 40px; border: 0; border-radius: 6px; background: #1DB954; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+  button:disabled { background: #C9CED6; cursor: default; }
+</style>
+</head>
+<body>
+  <h1>SVG export</h1>
+  <p id="info">Képernyők exportálása…</p>
+  <button id="gomb" disabled>ZIP letöltése</button>
+<script>
+// CRC-32 a zip fájlhoz
+const CRC_TABLA = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(b) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < b.length; i++) c = CRC_TABLA[(c ^ b[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+// Tömörítés nélküli (store) zip készítése: [{ nev, bytes }]
+function zip(fajlok) {
+  const enc = new TextEncoder();
+  const reszek = [], kozponti = [];
+  let eltolas = 0;
+  for (const f of fajlok) {
+    const nev = enc.encode(f.nev);
+    const adat = f.bytes;
+    const crc = crc32(adat);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);
+    h.setUint16(8, 0, true); h.setUint16(10, 0, true); h.setUint16(12, 0x21, true);
+    h.setUint32(14, crc, true); h.setUint32(18, adat.length, true); h.setUint32(22, adat.length, true);
+    h.setUint16(26, nev.length, true); h.setUint16(28, 0, true);
+    reszek.push(new Uint8Array(h.buffer), nev, adat);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint16(10, 0, true); c.setUint16(12, 0, true); c.setUint16(14, 0x21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, adat.length, true); c.setUint32(24, adat.length, true);
+    c.setUint16(28, nev.length, true); c.setUint16(30, 0, true); c.setUint16(32, 0, true);
+    c.setUint16(34, 0, true); c.setUint16(36, 0, true); c.setUint32(38, 0, true); c.setUint32(42, eltolas, true);
+    kozponti.push(new Uint8Array(c.buffer), nev);
+    eltolas += 30 + nev.length + adat.length;
+  }
+  const kozMeret = kozponti.reduce((s, a) => s + a.length, 0);
+  const v = new DataView(new ArrayBuffer(22));
+  v.setUint32(0, 0x06054b50, true); v.setUint16(8, fajlok.length, true); v.setUint16(10, fajlok.length, true);
+  v.setUint32(12, kozMeret, true); v.setUint32(16, eltolas, true);
+  return new Blob(reszek.concat(kozponti, [new Uint8Array(v.buffer)]), { type: 'application/zip' });
+}
+
+let blob = null;
+const gomb = document.getElementById('gomb');
+const info = document.getElementById('info');
+
+function letolt() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Matchwear_latvanyterv_svg.zip';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  info.textContent = 'Letöltve: Matchwear_latvanyterv_svg.zip (Letöltések mappa). Ez az ablak bezárható.';
+}
+
+onmessage = (e) => {
+  const m = e.data.pluginMessage;
+  if (!m || !m.fajlok) return;
+  blob = zip(m.fajlok);
+  info.textContent = m.fajlok.length + ' SVG kész (' + Math.round(blob.size / 1024) + ' KB).';
+  gomb.disabled = false;
+  gomb.onclick = letolt;
+};
+</script>
+</body>
+</html>
