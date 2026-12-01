@@ -1,89 +1,92 @@
 // 3D mezpróba Three.js segítségével.
-// A prototípusban a próbababu egyszerű testekből áll össze, a végleges oldalon .glb modellt töltünk be.
+// A régi oldalon a próbababu egyszerű testekből áll össze (egyszeruBabu),
+// az új oldalon a Blenderben elkészített modellt töltjük be (glbBabu, uj/modell/babu.glb).
 
 const Mez3D = {
-    renderer: null, scene: null, camera: null, controls: null, ora: null, figyelo: null,
-    babu: null, gyuru: null, talajFeny: null,
+    renderer: null, scene: null, camera: null, controls: null,
+    babu: null, glb: false, tavolsag: 4.9,
     torzoAnyag: null, ujjAnyag: null, szegelyAnyag: null, shortAnyag: null, zokniAnyag: null,
-    vaszon: null, textura: null, allapot: null, fut: false,
-    intro: 1, porges: null, kamera: null, utolsoMez: null, csokkentett: false, onInterakcio: null,
+    vaszon: null, textura: null, allapot: null, fut: false, onInterakcio: null,
 
-    indit(tarolo, allapot) {
+    // tarolo: a div, amibe a 3D kép kerül; allapot: a szerkesztő adatai (mez, név, szám, szín, betű)
+    // glb: true, ha a Blenderes bábut kérjük (új oldal)
+    indit(tarolo, allapot, glb) {
         this.allapot = allapot;
         if (typeof THREE === "undefined" || !THREE.OrbitControls) {
             throw new Error("three.js nem töltött be");
         }
-        this.csokkentett = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+        this.glb = !!(glb && THREE.GLTFLoader && window.BABU_GLB);
+        this.tavolsag = this.glb ? 4.2 : 4.9;
+        const celY = this.glb ? 0.9 : 0.95;
+
         const w = tarolo.clientWidth, h = tarolo.clientHeight;
         this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         this.renderer.setSize(w, h);
-        this.renderer.setClearColor(0x000000, 0);
         this.renderer.outputEncoding = THREE.sRGBEncoding;
         this.renderer.shadowMap.enabled = true;
-        this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         tarolo.appendChild(this.renderer.domElement);
 
         this.scene = new THREE.Scene();
         this.camera = new THREE.PerspectiveCamera(32, w / h, 0.1, 100);
-        this.camera.position.set(0, 1.3, -4.9);
+        this.camera.position.set(0, 1.25, -this.tavolsag);
 
         this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
-        this.controls.target.set(0, 0.95, 0);
+        this.controls.target.set(0, celY, 0);
         this.controls.enableDamping = true;
-        this.controls.dampingFactor = 0.08;
         this.controls.enablePan = false;
         this.controls.minDistance = 1.8;
-        this.controls.maxDistance = 8;
+        this.controls.maxDistance = 7;
         this.controls.minPolarAngle = 0.55;
         this.controls.maxPolarAngle = 1.72;
-        this.controls.autoRotate = !this.csokkentett;
+        this.controls.autoRotate = true;
         this.controls.autoRotateSpeed = 1.6;
         this.controls.update();
         // ha a felhasználó megfogja a modellt, leáll az automatikus forgás
         this.controls.addEventListener("start", () => {
             this.controls.autoRotate = false;
-            this.kamera = null;
             if (this.onInterakcio) this.onInterakcio();
         });
 
         this.fenyek();
-        this.szinpad();
-        this.modell();
+        this.talapzat();
+        this.anyagok();
+        if (this.glb) this.glbBabu();
+        else this.egyszeruBabu();
+        this.frissit();
+        // a canvas csak a már letöltött betűvel tud írni, ezért betöltés után újrarajzoljuk
+        Promise.all(Object.values(BETUK).map(b => document.fonts.load(`${b.vastag} 40px ${b.csalad}`)))
+            .then(() => { if (this.fut) this.frissit(); });
 
-        this.ora = new THREE.Clock();
-        this.intro = this.csokkentett ? 1 : 0;
         this.fut = true;
         const kor = () => {
             if (!this.fut) return;
-            this.lepes();
             this.controls.update();
             this.renderer.render(this.scene, this.camera);
             requestAnimationFrame(kor);
         };
         kor();
 
-        // ha változik a terület mérete (pl. megjelenik a görgetősáv), a vászon is igazodik
-        this.figyelo = new ResizeObserver(() => {
+        // ablak átméretezésekor a vászon is igazodik
+        this.atmeretez = () => {
             const w2 = tarolo.clientWidth, h2 = tarolo.clientHeight;
             if (!w2 || !h2 || !this.renderer) return;
             this.camera.aspect = w2 / h2;
             this.camera.updateProjectionMatrix();
             this.renderer.setSize(w2, h2);
-        });
-        this.figyelo.observe(tarolo);
+        };
+        window.addEventListener("resize", this.atmeretez);
     },
 
     leallit() {
         this.fut = false;
-        if (this.figyelo) this.figyelo.disconnect();
+        if (this.atmeretez) window.removeEventListener("resize", this.atmeretez);
         if (this.renderer) {
             this.renderer.dispose();
             this.renderer.domElement.remove();
         }
         this.renderer = null;
         this.vaszon = null;
-        this.utolsoMez = null;
         this.onInterakcio = null;
     },
 
@@ -91,104 +94,74 @@ const Mez3D = {
         return new THREE.Color(hex).convertSRGBToLinear();
     },
 
-    // kerek, elmosódó folt canvasból (fénytócsa és részecskék)
-    folt(meret, belso) {
-        const c = document.createElement("canvas");
-        c.width = c.height = meret;
-        const x = c.getContext("2d");
-        const g = x.createRadialGradient(meret / 2, meret / 2, 0, meret / 2, meret / 2, meret / 2);
-        g.addColorStop(0, "rgba(255,255,255,1)");
-        g.addColorStop(belso, "rgba(255,255,255,.35)");
-        g.addColorStop(1, "rgba(255,255,255,0)");
-        x.fillStyle = g;
-        x.fillRect(0, 0, meret, meret);
-        return new THREE.CanvasTexture(c);
-    },
-
     fenyek() {
         const s = this.scene;
-        s.add(new THREE.HemisphereLight("#dfe7f2", "#1a2436", 0.65));
+        s.add(new THREE.HemisphereLight("#dfe7f2", "#1a2436", 0.75));
 
-        // felső reflektor, ez veti az árnyékot a korongra
+        // felső reflektor, ez veti az árnyékot a talapzatra
         const fo = new THREE.SpotLight("#ffffff", 1.1, 20, 0.42, 0.7, 1);
         fo.position.set(0, 7.5, 0.4);
         fo.target.position.set(0, 0.8, 0);
         fo.castShadow = true;
         fo.shadow.mapSize.set(1024, 1024);
-        fo.shadow.bias = -0.0004;
         s.add(fo, fo.target);
 
-        const elol = new THREE.DirectionalLight("#ffffff", 0.5);
-        elol.position.set(1.5, 2.5, 5);
-        const hatul = new THREE.DirectionalLight("#ffffff", 0.5);
-        hatul.position.set(-1.5, 2.5, -5);
-        // gyenge oldalfények, hogy a test körvonala kirajzolódjon
-        const bal = new THREE.DirectionalLight("#ffffff", 0.3);
-        bal.position.set(-5, 1.6, 0.6);
-        const jobb = new THREE.DirectionalLight("#ffffff", 0.3);
-        jobb.position.set(5, 1.6, -0.6);
-        s.add(elol, hatul, bal, jobb);
+        // elölről, hátulról és a két oldalról is jön egy kis fény
+        const helyek = [[1.5, 2.5, 5, 0.5], [-1.5, 2.5, -5, 0.5], [-5, 1.6, 0.6, 0.3], [5, 1.6, -0.6, 0.3]];
+        helyek.forEach(([x, y, z, erosseg]) => {
+            const feny = new THREE.DirectionalLight("#ffffff", erosseg);
+            feny.position.set(x, y, z);
+            s.add(feny);
+        });
     },
 
-    szinpad() {
-        const s = this.scene;
+    talapzat() {
         const korong = new THREE.Mesh(
             new THREE.CylinderGeometry(0.68, 0.74, 0.08, 96),
             new THREE.MeshStandardMaterial({ color: this.szin("#2A3A55"), metalness: 0.2, roughness: 0.55 }));
         korong.position.y = -0.04;
         korong.receiveShadow = true;
-        s.add(korong);
-
-        this.gyuru = new THREE.Mesh(
-            new THREE.TorusGeometry(0.685, 0.01, 8, 160),
-            new THREE.MeshBasicMaterial({ color: this.szin("#1DB954"), toneMapped: false }));
-        this.gyuru.rotation.x = Math.PI / 2;
-        s.add(this.gyuru);
-
-        const kulso = new THREE.Mesh(
-            new THREE.RingGeometry(1.0, 1.015, 128),
-            new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.08, side: THREE.DoubleSide }));
-        kulso.rotation.x = -Math.PI / 2;
-        kulso.position.y = -0.079;
-        s.add(kulso);
-
-        // halvány folt a korong alatt, a mez színét veszi fel
-        this.talajFeny = new THREE.Mesh(
-            new THREE.PlaneGeometry(3.2, 3.2),
-            new THREE.MeshBasicMaterial({ map: this.folt(256, 0.25), transparent: true, opacity: 0.3, depthWrite: false }));
-        this.talajFeny.rotation.x = -Math.PI / 2;
-        this.talajFeny.position.y = -0.081;
-        s.add(this.talajFeny);
+        this.scene.add(korong);
     },
 
-    modell() {
-        const bor = new THREE.MeshPhysicalMaterial({ color: this.szin("#AEB6C2"), roughness: 0.4, metalness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.35 });
-        const cipo = new THREE.MeshStandardMaterial({ color: this.szin("#0D1016"), roughness: 0.3, metalness: 0.25 });
+    // a ruha anyagai: ezek színét a frissit() állítja be a kiválasztott mez szerint
+    anyagok() {
         this.shortAnyag = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.7, side: THREE.DoubleSide });
         this.zokniAnyag = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.85, side: THREE.DoubleSide });
         this.ujjAnyag = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.72, side: THREE.DoubleSide });
-        this.szegelyAnyag = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.6 });
+        this.szegelyAnyag = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.6, side: THREE.DoubleSide });
 
-        // a mez anyaga egy canvasból jön, erre rajzoljuk a nevet és a számot
+        // a mez törzsének anyaga egy canvasból jön, erre rajzoljuk a nevet és a számot
         this.vaszon = document.createElement("canvas");
         this.vaszon.width = 2048;
         this.vaszon.height = 1024;
         this.textura = new THREE.CanvasTexture(this.vaszon);
         this.textura.encoding = THREE.sRGBEncoding;
-        this.textura.anisotropy = 8;
+        if (this.glb) {
+            // a glTF fájlban a textúra fejjel lefelé van, és a mez eleje középen körbeér (u=0 és u=1)
+            this.textura.flipY = false;
+            this.textura.wrapS = THREE.RepeatWrapping;
+        }
         this.torzoAnyag = new THREE.MeshStandardMaterial({ map: this.textura, roughness: 0.72, side: THREE.DoubleSide });
+    },
 
+    /* ---------- a régi oldal bábuja: egyszerű testekből ---------- */
+
+    egyszeruBabu() {
+        const bor = new THREE.MeshStandardMaterial({ color: this.szin("#AEB6C2"), roughness: 0.4 });
+        const cipo = new THREE.MeshStandardMaterial({ color: this.szin("#0D1016"), roughness: 0.3 });
         const babu = new THREE.Group();
         this.babu = babu;
         const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
         const fel = new THREE.Vector3(0, 1, 0);
 
-        // végtag két pont között: kúpos henger, a végein gömbbel (a nyitott változat ruhához kell)
+        // végtag két pont között: henger, a két végén egy-egy gömbbel
         const tag = (a, b, r1, r2, anyag, kupak = true) => {
-            const ir = new THREE.Vector3().subVectors(b, a);
-            const henger = new THREE.Mesh(new THREE.CylinderGeometry(r2, r1, ir.length(), 40, 1, !kupak), anyag);
-            henger.position.copy(a).addScaledVector(ir, 0.5);
-            henger.quaternion.setFromUnitVectors(fel, ir.clone().normalize());
+            const irany = new THREE.Vector3().subVectors(b, a);
+            const henger = new THREE.Mesh(new THREE.CylinderGeometry(r2, r1, irany.length(), 40, 1, !kupak), anyag);
+            henger.position.copy(a).addScaledVector(irany, 0.5);
+            // a henger alapból függőleges, ezt forgatjuk a két pont irányába
+            henger.quaternion.setFromUnitVectors(fel, irany.clone().normalize());
             babu.add(henger);
             if (kupak) {
                 [[a, r1], [b, r2]].forEach(([p, r]) => {
@@ -197,98 +170,52 @@ const Mez3D = {
                     babu.add(gomb);
                 });
             }
-            return henger;
         };
 
-        // forgástest egy profilból, elöl és hátul lapítva (törzs, nadrág)
-        const torzo = (pontok, lapit, nyakTol) => {
-            const profil = new THREE.SplineCurve(pontok.map(p => new THREE.Vector2(p[0], p[1]))).getSpacedPoints(90);
-            const geo = new THREE.LatheGeometry(profil, 128);
-            const pos = geo.attributes.position;
-            for (let i = 0; i < pos.count; i++) {
-                const y = pos.getY(i);
-                const t = nyakTol ? THREE.MathUtils.smoothstep(y, nyakTol, pontok[pontok.length - 1][1]) : 0;
-                const vall = nyakTol ? THREE.MathUtils.smoothstep(y, 1.38, 1.47) * (1 - THREE.MathUtils.smoothstep(y, 1.52, 1.6)) : 0;
-                const z = lapit - 0.06 * vall;
-                pos.setZ(i, pos.getZ(i) * (z + (0.95 - z) * t));
-            }
-            geo.computeVertexNormals();
-            // a varratnál (elöl középen) összeátlagoljuk a normálokat, hogy ne látsszon csík
-            const n = profil.length, nor = geo.attributes.normal, seg = 128;
-            for (let j = 0; j < n; j++) {
-                const a = j, b = seg * n + j;
-                const x = (nor.getX(a) + nor.getX(b)) / 2, y = (nor.getY(a) + nor.getY(b)) / 2, z = (nor.getZ(a) + nor.getZ(b)) / 2;
-                nor.setXYZ(a, x, y, z);
-                nor.setXYZ(b, x, y, z);
-            }
+        // törzs és nadrág: egy oldalnézeti profilt körbeforgatunk (LatheGeometry), majd elölről-hátulról lapítjuk.
+        // A profil pontjaira görbét illesztünk, hogy ne legyen szögletes.
+        const torzo = (pontok, lapit) => {
+            const gorbe = new THREE.SplineCurve(pontok.map(p => new THREE.Vector2(p[0], p[1])));
+            const geo = new THREE.LatheGeometry(gorbe.getPoints(60), 96);
+            geo.scale(1, 1, lapit);
             return geo;
         };
 
-        // Valódi emberi arányok (kb. 8 fejmagas, 1,9 egység magas alak).
-        // fej és nyak
+        // fej és nyak (kb. 1,9 egység magas alak)
         const fej = new THREE.Mesh(new THREE.SphereGeometry(0.1, 48, 32), bor);
         fej.scale.set(0.8, 1.15, 0.95);
         fej.position.set(0, 1.79, 0.008);
         babu.add(fej);
-        const all = new THREE.Mesh(new THREE.SphereGeometry(0.052, 32, 16), bor);
-        all.scale.set(1, 0.85, 1);
-        all.position.set(0, 1.725, 0.03);
-        babu.add(all);
         tag(v(0, 1.6), v(0, 1.73), 0.05, 0.044, bor);
 
-        // mez törzse (laza szabás, kicsit szélesebb a testnél)
+        // mez törzse
         const mez = new THREE.Mesh(torzo([
             [0.198, 0.84], [0.188, 0.96], [0.176, 1.1], [0.182, 1.24], [0.196, 1.36],
             [0.21, 1.45], [0.212, 1.5], [0.192, 1.55], [0.15, 1.59], [0.105, 1.625], [0.074, 1.65],
-        ], 0.68, 1.52), this.torzoAnyag);
+        ], 0.68), this.torzoAnyag);
         babu.add(mez);
         const galler = new THREE.Mesh(new THREE.TorusGeometry(0.074, 0.012, 14, 48), this.szegelyAnyag);
         galler.rotation.x = Math.PI / 2;
-        galler.scale.y = 0.95;
+        galler.scale.y = 0.68;
         galler.position.y = 1.648;
         babu.add(galler);
 
         // nadrág
-        const nadrag = new THREE.Mesh(torzo([[0.19, 0.74], [0.186, 0.84], [0.172, 0.97]], 0.66, 0), this.shortAnyag);
-        babu.add(nadrag);
+        babu.add(new THREE.Mesh(torzo([[0.19, 0.74], [0.186, 0.84], [0.172, 0.97]], 0.66), this.shortAnyag));
 
+        // a két oldal (o = -1 bal, o = 1 jobb)
         [-1, 1].forEach(o => {
-            // karok, lazán a test mellett
+            // kar
             const vall = v(o * 0.2, 1.49), konyok = v(o * 0.24, 1.16, -0.01), csuklo = v(o * 0.26, 0.9, 0.025);
             tag(vall, konyok, 0.046, 0.036, bor);
             tag(konyok, csuklo, 0.036, 0.027, bor);
-            const kez = new THREE.Mesh(new THREE.SphereGeometry(0.034, 24, 16), bor);
-            kez.scale.set(0.7, 1.55, 0.55);
-            kez.position.set(o * 0.265, 0.84, 0.03);
-            kez.rotation.z = o * 0.06;
-            babu.add(kez);
-
-            // ujj: a kar irányát követi, a tetején lekerekített vállal
-            const ujjA = v(o * 0.196, 1.51), ujjB = v(o * 0.232, 1.32);
-            const ujjIrany = ujjB.clone().sub(ujjA).normalize();
-            tag(ujjA, ujjB, 0.066, 0.062, this.ujjAnyag, false);
-            const vallKupak = new THREE.Mesh(new THREE.SphereGeometry(0.066, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), this.ujjAnyag);
-            vallKupak.scale.set(1, 0.55, 1);
-            vallKupak.position.copy(ujjA);
-            vallKupak.quaternion.setFromUnitVectors(fel, ujjIrany.clone().negate());
-            babu.add(vallKupak);
-            const mandzsetta = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.007, 10, 48), this.szegelyAnyag);
-            mandzsetta.position.copy(ujjB);
-            mandzsetta.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ujjIrany);
-            babu.add(mandzsetta);
-
-            // lábak
+            // mez ujja
+            tag(v(o * 0.196, 1.51), v(o * 0.232, 1.32), 0.066, 0.062, this.ujjAnyag);
+            // láb, nadrágszár, sportszár
             tag(v(o * 0.09, 0.9), v(o * 0.095, 0.5, 0.01), 0.072, 0.05, bor);
             tag(v(o * 0.095, 0.5, 0.01), v(o * 0.095, 0.09), 0.049, 0.031, bor);
             tag(v(o * 0.09, 0.9), v(o * 0.102, 0.67), 0.09, 0.082, this.shortAnyag, false);
-
-            // sportszár csíkkal
             tag(v(o * 0.095, 0.09), v(o * 0.095, 0.45, 0.009), 0.035, 0.053, this.zokniAnyag, false);
-            const csik = new THREE.Mesh(new THREE.TorusGeometry(0.051, 0.006, 8, 32), this.szegelyAnyag);
-            csik.rotation.x = Math.PI / 2;
-            csik.position.set(o * 0.095, 0.415, 0.008);
-            babu.add(csik);
-
             // cipő
             const c = new THREE.Mesh(new THREE.SphereGeometry(0.045, 32, 16), cipo);
             c.scale.set(1.1, 0.85, 2.4);
@@ -298,41 +225,59 @@ const Mez3D = {
 
         babu.traverse(m => { if (m.isMesh) m.castShadow = true; });
         this.scene.add(babu);
-        this.frissit();
     },
 
-    // képkockánként futó animációk
-    lepes() {
-        const dt = Math.min(this.ora.getDelta(), 0.05);
-        const most = performance.now();
+    /* ---------- az új oldal bábuja: a Blenderben készült modell ---------- */
 
-        // belépő animáció: a bábu forogva felemelkedik a korongból
-        if (this.intro < 1) this.intro = Math.min(1, this.intro + dt / 1.5);
-        const ei = 1 - Math.pow(1 - this.intro, 3);
+    glbBabu() {
+        const bor = new THREE.MeshStandardMaterial({ color: this.szin("#E4E2DD"), roughness: 0.34 });
+        const cipo = new THREE.MeshStandardMaterial({ color: this.szin("#111318"), roughness: 0.35 });
+        // a Blenderben adott anyagnevek -> a mi anyagaink
+        const anyagok = {
+            bor, cipo,
+            mez_torzo: this.torzoAnyag, mez_ujj: this.ujjAnyag, szegely: this.szegelyAnyag,
+            short: this.shortAnyag, zokni: this.zokniAnyag,
+        };
+        const babu = new THREE.Group();
+        this.babu = babu;
+        this.scene.add(babu);
 
-        // mezcserénél egy gyors pörgés
-        let porges = 0, pop = 1;
-        if (this.porges) {
-            const p = Math.min(1, (most - this.porges) / 900);
-            const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-            porges = e * Math.PI * 2;
-            pop = 1 + Math.sin(p * Math.PI) * 0.05;
-            if (p >= 1) this.porges = null;
-        }
-        this.babu.rotation.y = -(1 - ei) * Math.PI * 1.5 + porges;
-        this.babu.position.y = -(1 - ei) * 0.6;
-        this.babu.scale.setScalar((0.92 + 0.08 * ei) * pop);
+        const felrak = gltf => {
+            if (this.babu !== babu) return; // közben elhagyták az oldalt
+            const modell = gltf.scene;
+            // a cipőtalp pontosan a talapzat tetejére kerüljön
+            const doboz = new THREE.Box3().setFromObject(modell);
+            modell.position.y = -doboz.min.y + 0.002;
+            modell.traverse(o => {
+                if (!o.isMesh) return;
+                o.material = anyagok[o.material.name] || bor;
+                o.castShadow = true;
+            });
+            babu.add(modell);
+        };
+        const hiba = () => {
+            // ha nem sikerült betölteni, a régi bábu kerül a helyére
+            if (this.babu !== babu) return;
+            this.scene.remove(babu);
+            this.glb = false;
+            this.anyagok();
+            this.egyszeruBabu();
+            this.frissit();
+        };
 
-        // kamera átúsztatása a nézet gombokhoz
-        if (this.kamera) {
-            const k = this.kamera;
-            const p = Math.min(1, (most - k.kezd) / k.hossz);
-            const e = 1 - Math.pow(1 - p, 3);
-            const sph = new THREE.Spherical(k.r0 + (k.r1 - k.r0) * e, k.phi0 + (k.phi1 - k.phi0) * e, k.theta0 + k.d * e);
-            this.camera.position.setFromSpherical(sph).add(this.controls.target);
-            if (p >= 1) this.kamera = null;
+        // a modell a babu-adat.js-ben van base64 szövegként, így file://-ról megnyitva is működik
+        // (a böngésző file:// alatt nem engedi a .glb fájl letöltését)
+        try {
+            const szoveg = atob(window.BABU_GLB);
+            const bajtok = new Uint8Array(szoveg.length);
+            for (let i = 0; i < szoveg.length; i++) bajtok[i] = szoveg.charCodeAt(i);
+            new THREE.GLTFLoader().parse(bajtok.buffer, "", felrak, hiba);
+        } catch (e) {
+            hiba();
         }
     },
+
+    /* ---------- a mez textúrája ---------- */
 
     // újrarajzolja a mezt, ha változik a mez, a név, a szám, a szín vagy a betűtípus
     frissit() {
@@ -340,109 +285,117 @@ const Mez3D = {
         const a = this.allapot;
         const mez = MEZEK.find(m => m.id === a.mezId);
         const c = this.vaszon.getContext("2d");
-        const W = this.vaszon.width, H = this.vaszon.height, k = W / 1024, SZ = 1.45;
+        const W = this.vaszon.width, H = this.vaszon.height;
+        // a két bábun máshol van a felirat helye, ezért külön méretek tartoznak hozzájuk
+        const m = this.glb ? this.meretekGlb(W, H) : this.meretekEgyszeru(W, H);
 
         c.fillStyle = mez.szin;
         c.fillRect(0, 0, W, H);
         if (mez.csikos) {
             c.fillStyle = mez.szegely;
-            for (let x = 0; x < W; x += 64 * k) c.fillRect(x, 0, 32 * k, H);
+            for (let x = 0; x < W; x += m.csik * 2) c.fillRect(x, 0, m.csik, H);
         }
-        // finom átlós anyagminta
-        c.save();
-        c.globalAlpha = 0.05;
-        c.strokeStyle = "#000000";
-        c.lineWidth = 5 * k;
-        for (let x = -H; x < W; x += 26 * k) {
-            c.beginPath();
-            c.moveTo(x, 0);
-            c.lineTo(x + H, H);
-            c.stroke();
-        }
-        c.restore();
-        // oldalsó betétek (az u=0.25 és u=0.75 a két oldal)
-        c.fillStyle = "rgba(0,0,0,.14)";
-        [0.25, 0.75].forEach(u => c.fillRect(W * u - 34 * k, H * 0.3, 68 * k, H));
+        // oldalsó betétek (u = 0,25 és u = 0,75 a két oldal)
+        c.fillStyle = "rgba(0,0,0,.12)";
+        [0.25, 0.75].forEach(u => c.fillRect(W * u - m.betet / 2, m.betetY, m.betet, H));
 
-        // címer elöl a bal mellen, gyártói logó a jobb mellen (az u=0 a mez eleje)
-        const cimerX = W * 0.075, cimerY = H * 0.38;
-        c.fillStyle = mez.szegely;
-        c.save();
-        c.translate(cimerX, cimerY);
-        c.scale(SZ * 0.7, 0.7);
-        c.translate(-cimerX, -cimerY);
-        c.beginPath();
-        c.moveTo(cimerX - 26 * k, cimerY - 28 * k);
-        c.lineTo(cimerX + 26 * k, cimerY - 28 * k);
-        c.lineTo(cimerX + 26 * k, cimerY + 4 * k);
-        c.quadraticCurveTo(cimerX + 24 * k, cimerY + 26 * k, cimerX, cimerY + 36 * k);
-        c.quadraticCurveTo(cimerX - 24 * k, cimerY + 26 * k, cimerX - 26 * k, cimerY + 4 * k);
-        c.closePath();
-        c.fill();
-        c.fillStyle = mez.szin;
-        c.beginPath();
-        c.arc(cimerX, cimerY, 12 * k, 0, Math.PI * 2);
-        c.fill();
-        c.restore();
-        c.fillStyle = mez.szegely;
         c.textAlign = "center";
         c.textBaseline = "middle";
-        // a törzs körbe keskenyebb, mint amilyen magas, ezért a szövegeket vízszintesen széthúzzuk
-        const szeles = (szoveg, x, y, max) => {
+        // a mez körbe hosszabb, mint amilyen magas a textúra, ezért a szöveget vízszintesen széthúzzuk
+        const ir = (szoveg, x, y, max) => {
             c.save();
             c.translate(x, y);
-            c.scale(SZ, 1);
-            c.fillText(szoveg, 0, 0, max ? max / SZ : undefined);
+            c.scale(m.szeles, 1);
+            c.fillText(szoveg, 0, 0, max ? max / m.szeles : undefined);
             c.restore();
         };
-        c.font = `800 ${24 * k}px Barlow Condensed, Arial Narrow, sans-serif`;
-        szeles("MW", W * 0.925, H * 0.36);
-        // szponzor felirat a mellkason, a varrat két oldalára rajzolva
-        c.font = `800 ${38 * k}px Barlow Condensed, Arial Narrow, sans-serif`;
-        szeles("MATCHWEAR", 0, H * 0.55);
-        szeles("MATCHWEAR", W, H * 0.55);
 
+        // címer a bal mellen
+        c.save();
+        c.translate(m.cimerX, m.cimerY);
+        c.scale(m.szeles, 1);
+        c.fillStyle = mez.szegely;
+        const r = m.cimer;
+        c.beginPath();
+        c.moveTo(-r, -1.1 * r);
+        c.lineTo(r, -1.1 * r);
+        c.lineTo(r, 0.15 * r);
+        c.quadraticCurveTo(0.95 * r, r, 0, 1.35 * r);
+        c.quadraticCurveTo(-0.95 * r, r, -r, 0.15 * r);
+        c.closePath();
+        c.fill();
+        c.restore();
+
+        // gyártói logó a jobb mellen, szponzor a mellkas közepén (u = 0 és u = 1 is a mez eleje)
+        c.fillStyle = mez.szegely;
+        c.font = `800 ${m.logo}px Barlow Condensed, Arial Narrow, sans-serif`;
+        ir("MW", W - m.cimerX, m.cimerY);
+        c.font = `800 ${m.szponzor}px Barlow Condensed, Arial Narrow, sans-serif`;
+        ir("MATCHWEAR", 0, m.szponzorY);
+        ir("MATCHWEAR", W, m.szponzorY);
+
+        // hátul (u = 0,5): név, alatta a szám
         const nev = a.nevJo ? a.nev.toUpperCase() : "";
         const szam = a.szamJo ? String(a.szam) : "";
-        const betuk = { classic: "Arial Black, Arial, sans-serif", modern: "Barlow Condensed, Arial Narrow, sans-serif", retro: "Georgia, Times New Roman, serif" };
-        const betu = betuk[a.betu];
+        const b = BETUK[a.betu] || BETUK.classic;
         if (mez.csikos && (nev || szam)) {
+            // csíkos mezen fekete alapra kerül a felirat, hogy olvasható legyen
             c.fillStyle = "#111111";
-            c.fillRect(W * 0.5 - 190 * k, H * 0.27, 380 * k, H * 0.62);
+            c.fillRect(W / 2 - m.feliratSzel / 2, m.alapY, m.feliratSzel, m.alapMag);
         }
         c.fillStyle = a.szin;
         if (nev) {
-            c.font = `800 ${44 * k}px ${betu}`;
-            szeles(nev, W * 0.5, H * 0.34, 360 * k);
+            c.font = `${b.vastag} ${m.nevMeret}px ${b.csalad}`;
+            ir(nev, W / 2, m.nevY, m.feliratSzel * 0.9);
         }
         if (szam) {
-            c.font = `800 ${185 * k}px ${betu}`;
-            szeles(szam, W * 0.5, H * 0.63);
+            c.font = `${b.vastag} ${m.szamMeret}px ${b.csalad}`;
+            ir(szam, W / 2, m.szamY, m.feliratSzel);
         }
+
         this.textura.needsUpdate = true;
         this.ujjAnyag.color.copy(this.szin(mez.csikos ? mez.szegely : mez.szin));
         this.szegelyAnyag.color.copy(this.szin(mez.csikos ? mez.szin : mez.szegely));
         this.shortAnyag.color.copy(this.szin(mez.short || "#151A23"));
         this.zokniAnyag.color.copy(this.szin(mez.zokni || mez.szin));
-        this.talajFeny.material.color.set(mez.szin === "#FFFFFF" ? "#9FB4D0" : mez.szin);
-
-        if (this.utolsoMez !== null && this.utolsoMez !== mez.id && !this.csokkentett) this.porges = performance.now();
-        this.utolsoMez = mez.id;
     },
 
-    // a kamera átúszik a kiválasztott nézetbe; a "spin" az automatikus forgást kapcsolja
+    // a régi bábu textúrájának méretei (pixelben, a 2048 x 1024-es vásznon)
+    meretekEgyszeru(W, H) {
+        return {
+            szeles: 1.45, csik: 64, betet: 136, betetY: H * 0.3,
+            cimerX: W * 0.075, cimerY: H * 0.38, cimer: 36, logo: 48,
+            szponzor: 76, szponzorY: H * 0.55,
+            feliratSzel: 760, alapY: H * 0.27, alapMag: H * 0.62,
+            nevMeret: 88, nevY: H * 0.34, szamMeret: 370, szamY: H * 0.63,
+        };
+    },
+
+    // a Blenderes bábu textúrájának méretei. A modellben a textúra így van ráterítve:
+    // függőlegesen v = (magasság - 0,83) / 0,87, vízszintesen körbe (elöl középen u = 0, hátul u = 0,5).
+    // Így 1 cm magasság kb. 11,8 px, 1 cm szélesség a mez elején és hátán kb. 16,3 px.
+    meretekGlb(W, H) {
+        const cm = H / 87;                       // 1 cm függőlegesen
+        const y = magassag => (1.70 - magassag) * 100 * cm;   // magasságból (m) a vászon y koordinátája
+        return {
+            szeles: 16.3 / cm, csik: 57, betet: 112, betetY: y(1.36),
+            cimerX: W / 12, cimerY: y(1.43), cimer: 3 * cm, logo: 4 * cm,  // címer 10 cm-re a középtől
+            szponzor: 7 * cm, szponzorY: y(1.25),
+            feliratSzel: 32 * 16.3, alapY: y(1.53), alapMag: 46 * cm,
+            nevMeret: 6.6 * cm, nevY: y(1.465), szamMeret: 25 * cm, szamY: y(1.22),
+        };
+    },
+
+    // a kamera a kiválasztott nézetbe ugrik; a "spin" az automatikus forgást kapcsolja ki-be
     nezet(melyik) {
         if (melyik === "spin") {
             this.controls.autoRotate = !this.controls.autoRotate;
-            this.kamera = null;
             return this.controls.autoRotate;
         }
         this.controls.autoRotate = false;
-        const cel = { front: 0, back: Math.PI, side: Math.PI / 2 }[melyik];
-        const sph = new THREE.Spherical().setFromVector3(this.camera.position.clone().sub(this.controls.target));
-        let d = cel - sph.theta;
-        d = Math.atan2(Math.sin(d), Math.cos(d));
-        this.kamera = { kezd: performance.now(), hossz: this.csokkentett ? 1 : 750, theta0: sph.theta, d, phi0: sph.phi, phi1: 1.45, r0: sph.radius, r1: 4.9 };
+        const szog = { front: 0, back: Math.PI, side: Math.PI / 2 }[melyik];
+        // gömbi koordináta: távolság, magasság szöge, körbe szög
+        this.camera.position.setFromSphericalCoords(this.tavolsag, 1.45, szog).add(this.controls.target);
         return false;
     },
 };

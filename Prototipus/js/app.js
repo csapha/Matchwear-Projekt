@@ -1,77 +1,12 @@
 // Matchwear prototípus: oldalak váltása, kosár, nyelvváltás.
+// A közös függvények (olvas, ment, t, ar, esc, mezKep, kosár) a kozos.js-ben vannak.
 
 let nyelv = olvas("mw_nyelv", "en");
 let kosar = olvas("mw_kosar", []);
 const oldal = document.getElementById("oldal");
 
-function olvas(kulcs, alap) {
-    try {
-        const v = localStorage.getItem(kulcs);
-        return v ? JSON.parse(v) : alap;
-    } catch (e) {
-        return alap;
-    }
-}
-
-function ment(kulcs, ertek) {
-    try { localStorage.setItem(kulcs, JSON.stringify(ertek)); } catch (e) { }
-}
-
-function t(kulcs) {
-    return SZOVEGEK[nyelv][kulcs] || SZOVEGEK.en[kulcs] || kulcs;
-}
-
-function ar(osszeg) {
-    // ezres tagolás kézzel, mert a hu-HU formázás a 4 jegyű számokat (pl. 4990) nem tagolja
-    return String(Math.round(osszeg)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Ft";
-}
-
-function esc(s) {
-    return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-}
-
-// mez kép SVG ben, amíg nincsenek valódi fotók (hátul a felirat is rákerülhet)
-let svgSzamlalo = 0;
-const BETUK_SVG = { classic: "Arial Black, Arial, sans-serif", modern: "Barlow Condensed, Arial Narrow, sans-serif", retro: "Georgia, serif" };
-
-function mezKep(mez, hatul, felirat) {
-    const id = "mz" + (++svgSzamlalo);
-    const forma = "M30 18 L42 14 L58 14 L70 18 L88 32 L80 46 L71 40 L71 90 L29 90 L29 40 L20 46 L12 32 Z";
-    const csikok = mez.csikos ? [0, 1, 2, 3].map(i => `<rect x="${38 + i * 14}" y="18" width="7" height="72" fill="${mez.szegely}"/>`).join("") : "";
-    const galler = hatul
-        ? `<path d="M42 16 Q50 22 58 16" stroke="${mez.szegely}" stroke-width="3" fill="none"/>`
-        : `<path d="M42 15 L50 26 L58 15 Z" fill="${mez.szegely}"/>`;
-    const cimer = hatul ? "" : `<path d="M60 30 h7 v4 q0 4 -3.5 6 q-3.5 -2 -3.5 -6 Z" fill="${mez.szegely}" opacity=".9"/>`;
-    let szoveg = "";
-    if (hatul && felirat && (felirat.nev || felirat.szam)) {
-        const b = BETUK_SVG[felirat.betu] || BETUK_SVG.classic;
-        const hosszu = felirat.nev.length > 7 ? ` textLength="26" lengthAdjust="spacingAndGlyphs"` : "";
-        szoveg = (mez.csikos ? `<rect x="36" y="25" width="28" height="52" fill="#111"/>` : "") +
-            `<text x="50" y="33" text-anchor="middle" font-size="6.5" font-weight="800" font-family="${b}" fill="${felirat.szin}"${hosszu}>${esc(felirat.nev)}</text>` +
-            `<text x="50" y="68" text-anchor="middle" font-size="30" font-weight="800" font-family="${b}" fill="${felirat.szin}">${esc(felirat.szam)}</text>`;
-    }
-    return `<svg viewBox="0 0 100 100" class="mez-svg">
-        <defs>
-            <clipPath id="c${id}"><path d="${forma}"/></clipPath>
-            <linearGradient id="g${id}" x1="0" x2="1">
-                <stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".3" stop-color="#fff" stop-opacity=".14"/>
-                <stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/>
-            </linearGradient>
-        </defs>
-        <g clip-path="url(#c${id})">
-            <rect width="100" height="100" fill="${mez.szin}"/>${csikok}
-            <path d="M88 32 L80 46" stroke="${mez.szegely}" stroke-width="5"/><path d="M12 32 L20 46" stroke="${mez.szegely}" stroke-width="5"/>
-            <rect x="29" y="86" width="42" height="4" fill="${mez.szegely}" opacity=".9"/>
-            ${cimer}${szoveg}
-            <rect width="100" height="100" fill="url(#g${id})"/>
-        </g>
-        <path d="${forma}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1"/>
-        ${galler}
-    </svg>`;
-}
-
-function kartya(mez, i = 0) {
-    return `<a class="kartya felbukkan" href="#product/${mez.id}" style="--i:${i % 4}">
+function kartya(mez) {
+    return `<a class="kartya" href="#product/${mez.id}">
         <div class="kartya-kep">
             <span class="kartya-tipus">${t("type_" + mez.tipus)}</span>
             ${mezKep(mez)}
@@ -79,76 +14,13 @@ function kartya(mez, i = 0) {
         </div>
         <div class="kartya-nev">${esc(mez.nev[nyelv])}</div>
         <div class="kartya-csapat">${esc(mez.csapat)}, ${mez.szezon}</div>
-        <div class="kartya-ar">${ar(mez.ar)}<i>&rarr;</i></div>
+        <div class="kartya-ar">${ar(mez.ar)}</div>
     </a>`;
-}
-
-// tiltott szó ellenőrzés: kis és nagybetű nem számít, a számokkal és szóközökkel való trükközést is nézi.
-// A rövid szavakat csak egész szóként keressük, különben pl. a Szarvas nevet is letiltaná.
-function tiltottE(szoveg) {
-    const csere = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s" };
-    let s = szoveg.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-    s = s.split("").map(ch => csere[ch] || ch).join("").replace(/[^a-z ]/g, "");
-    const szavak = s.split(" ").filter(Boolean);
-    const egyben = szavak.join("");
-    return TILTOTT_SZAVAK.some(sz =>
-        szavak.includes(sz) || egyben === sz || (sz.length >= 5 && egyben.includes(sz)));
-}
-
-function uzenet(szoveg) {
-    const u = document.getElementById("uzenet");
-    u.textContent = szoveg;
-    u.classList.add("latszik");
-    clearTimeout(u.ido);
-    u.ido = setTimeout(() => u.classList.remove("latszik"), 2200);
-}
-
-function kosarFrissit() {
-    ment("mw_kosar", kosar);
-    const el = document.getElementById("kosarSzam");
-    const uj = kosar.reduce((s, k) => s + k.db, 0);
-    if (+el.textContent < uj) {
-        el.classList.remove("ugrik");
-        void el.offsetWidth;
-        el.classList.add("ugrik");
-    }
-    el.textContent = uj;
-}
-
-// az összeg felpörög az új értékig
-function szamol(el, cel) {
-    const tol = el.dataset.v === undefined ? null : +el.dataset.v;
-    el.dataset.v = cel;
-    if (tol === null || tol === cel) { el.textContent = ar(cel); return; }
-    const kezd = performance.now();
-    const lep = most => {
-        if (+el.dataset.v !== cel) return;
-        const p = Math.min(1, (most - kezd) / 450);
-        el.textContent = ar(Math.round(tol + (cel - tol) * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(lep);
-    };
-    requestAnimationFrame(lep);
-}
-
-function kosarba(tetel) {
-    const van = kosar.find(k => k.mezId === tetel.mezId && k.meret === tetel.meret && k.nev === tetel.nev && k.szam === tetel.szam && k.szin === tetel.szin && k.betu === tetel.betu);
-    if (van) van.db += tetel.db;
-    else kosar.push(tetel);
-    kosarFrissit();
-    uzenet(t("added"));
-}
-
-function tetelAr(k) {
-    const mez = MEZEK.find(m => m.id === k.mezId);
-    return (mez.ar + (k.nev || k.szam ? FELIRAT_AR : 0)) * k.db;
 }
 
 /* ---------- oldalak ---------- */
 
 const IKONOK = {
-    kocka: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>`,
-    toll: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>`,
-    auto: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l4 4v2h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>`,
     mez: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c0 2-2 3-4 3S8 5 8 3z"/></svg>`,
 };
 
@@ -161,10 +33,6 @@ function heroMez(mez) {
 
 function fooldal() {
     let hi = 1;
-    // félpálya vonalai a hero kép mögött
-    const palya = `<svg class="hero-palya" viewBox="0 0 500 540" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="0" y1="240" x2="500" y2="240"/><circle cx="250" cy="240" r="90"/><circle cx="250" cy="240" r="4" fill="currentColor"/>
-        <rect x="110" y="-2" width="280" height="90"/><rect x="110" y="392" width="280" height="150"/></svg>`;
     oldal.innerHTML = `
     <section class="hero">
         <div class="hero-belso">
@@ -173,17 +41,11 @@ function fooldal() {
                 <h1>${t("hero_1")} <span>${t("hero_2")}</span></h1>
                 <p class="bevezeto">${t("hero_text")}</p>
                 <div class="gombsor">
-                    <a class="gomb zold" href="#editor/2">${t("hero_btn")} <span class="nyil">&rarr;</span></a>
+                    <a class="gomb zold" href="#editor/2">${t("hero_btn")}</a>
                     <a class="gomb keretes" href="#shirts">${t("all_shirts")}</a>
-                </div>
-                <div class="elonyok">
-                    <div>${IKONOK.kocka}${t("feat_1")}</div>
-                    <div>${IKONOK.toll}${t("feat_2")}</div>
-                    <div>${IKONOK.auto}${t("feat_3")}</div>
                 </div>
             </div>
             <a class="hero-kep" id="heroKep" href="#editor/2">
-                ${palya}
                 <div class="hero-pottyok">${MEZEK.map(() => "<i></i>").join("")}</div>
                 <div class="hero-mez" id="heroMez">${heroMez(MEZEK[hi])}</div>
                 <div class="hero-cimke">
@@ -200,13 +62,13 @@ function fooldal() {
         </div>
     </section>
     <section class="tartalom">
-        <div class="cimsor"><h2>${t("new_shirts")}</h2><a href="#shirts">${t("all_shirts")} <span class="nyil">&rarr;</span></a></div>
+        <div class="cimsor"><h2>${t("new_shirts")}</h2><a href="#shirts">${t("all_shirts")}</a></div>
         <div class="racs">${MEZEK.slice(0, 4).map(kartya).join("")}</div>
     </section>
     <section class="tartalom" style="padding-top:0">
         <h2>${t("how_title")}</h2>
         <div class="lepesek">
-            ${[1, 2, 3].map((n, i) => `<div class="lepes felbukkan" style="--i:${i}"><b>${n}</b><h3>${t("step" + n + "_t")}</h3><p>${t("step" + n)}</p></div>`).join("")}
+            ${[1, 2, 3].map(n => `<div class="lepes"><b>${n}</b><h3>${t("step" + n + "_t")}</h3><p>${t("step" + n)}</p></div>`).join("")}
         </div>
     </section>`;
 
@@ -274,7 +136,6 @@ function listaRajzol() {
         (!k || m.csapat.toLowerCase().includes(k) || m.nev[nyelv].toLowerCase().includes(k)));
     document.getElementById("talalat").textContent = `${lista.length} ${t("results")}`;
     racs.innerHTML = lista.length ? lista.map(kartya).join("") : `<p class="halvany">${t("no_results")}</p>`;
-    figyel();
 }
 
 function termek(id) {
@@ -303,7 +164,7 @@ function termek(id) {
                 <div class="darab"><button id="minusz">&minus;</button><span id="db">1</span><button id="plusz">+</button></div>
                 <button class="gomb sotet" id="kosarGomb">${t("add_to_cart")}</button>
             </div>
-            <a class="gomb zold szeles" href="#editor/${mez.id}">${t("view_3d")} <span class="nyil">&rarr;</span></a>
+            <a class="gomb zold szeles" href="#editor/${mez.id}">${t("view_3d")}</a>
             <p class="halvany">${t("printing_info")} +${ar(FELIRAT_AR)}</p>
             <h4>${t("description")}</h4>
             <p class="leiras">${t("desc_text")}</p>
@@ -338,7 +199,6 @@ function szerkeszto(id) {
     oldal.innerHTML = `
     <section class="szerkeszto">
         <div class="szinpad">
-            <div class="szinpad-felirat" id="szFelirat"></div>
             <div class="szinpad-cim">
                 <strong id="szMezNev"></strong>
                 <span class="halvany"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>${t("rotate_hint")}</span>
@@ -383,23 +243,14 @@ function szerkeszto(id) {
         vaszon.innerHTML = `<div class="tartalek">${mezKep(MEZEK.find(m => m.id === szerk.mezId), true)}<p>${t("error_3d")}</p></div>`;
     }
 
-    let utolsoMez = null;
     const frissit = () => {
         const mez = MEZEK.find(m => m.id === szerk.mezId);
         document.getElementById("szMezNev").textContent = `${mez.nev[nyelv]} ${mez.szezon}`;
-        if (utolsoMez !== mez.id) {
-            const f = document.getElementById("szFelirat");
-            f.textContent = mez.csapat;
-            f.classList.remove("uj");
-            void f.offsetWidth;
-            f.classList.add("uj");
-            utolsoMez = mez.id;
-        }
         oldal.querySelectorAll(".mezvalaszto button").forEach(b => b.classList.toggle("valasztott", +b.dataset.id === szerk.mezId));
         const felirat = (szerk.nevJo && szerk.nev) || (szerk.szamJo && szerk.szam) ? FELIRAT_AR : 0;
-        szamol(document.getElementById("szMezAr"), mez.ar);
-        szamol(document.getElementById("szFelAr"), felirat);
-        szamol(document.getElementById("szOssz"), mez.ar + felirat);
+        document.getElementById("szMezAr").textContent = ar(mez.ar);
+        document.getElementById("szFelAr").textContent = ar(felirat);
+        document.getElementById("szOssz").textContent = ar(mez.ar + felirat);
         const jo = szerk.nevJo && szerk.szamJo;
         document.getElementById("szKosar").disabled = !jo;
         Mez3D.frissit();
@@ -466,7 +317,7 @@ function kosarOldal() {
     if (kosar.length === 0) {
         oldal.innerHTML = `<section class="tartalom"><h1 class="oldalcim">${t("cart")}</h1>
             <div class="ures">${IKONOK.mez}<p>${t("cart_empty")}</p>
-            <a class="gomb zold" href="#shirts">${t("back_to_shirts")} <span class="nyil">&rarr;</span></a></div></section>`;
+            <a class="gomb zold" href="#shirts">${t("back_to_shirts")}</a></div></section>`;
         return;
     }
     const osszes = kosar.reduce((s, k) => s + tetelAr(k), 0);
@@ -479,7 +330,7 @@ function kosarOldal() {
                 ${kosar.map((k, i) => {
                     const mez = MEZEK.find(m => m.id === k.mezId);
                     const felirat = k.nev || k.szam;
-                    return `<div class="tetel felbukkan" style="--i:${i}">
+                    return `<div class="tetel">
                         <div class="tetel-kep">${felirat ? mezKep(mez, true, k) : mezKep(mez)}</div>
                         <div class="tetel-adat">
                             <strong>${esc(mez.nev[nyelv])}</strong>
@@ -498,7 +349,7 @@ function kosarOldal() {
                 <div><span>${t("shirts")}</span><span>${ar(osszes)}</span></div>
                 <div><span>${t("shipping")}</span><span>${ar(szallitas)}</span></div>
                 <div class="vastag"><span>${t("total")}</span><span>${ar(osszes + szallitas)}</span></div>
-                <button class="gomb zold szeles" id="penztar">${t("checkout")} <span class="nyil">&rarr;</span></button>
+                <button class="gomb zold szeles" id="penztar">${t("checkout")}</button>
             </aside>
         </div>
     </section>`;
@@ -506,25 +357,9 @@ function kosarOldal() {
     oldal.querySelectorAll("[data-le]").forEach(b => b.onclick = () => { const k = kosar[+b.dataset.le]; k.db = Math.max(1, k.db - 1); kosarFrissit(); kosarOldal(); });
     oldal.querySelectorAll("[data-fel]").forEach(b => b.onclick = () => { const k = kosar[+b.dataset.fel]; k.db = Math.min(10, k.db + 1); kosarFrissit(); kosarOldal(); });
     document.getElementById("penztar").onclick = () => uzenet(t("checkout_soon"));
-    figyel();
 }
 
 /* ---------- útvonalak és nyelv ---------- */
-
-// a .felbukkan elemek akkor jelennek meg, amikor a képernyőre görgetnek
-let megfigyelo = null;
-function figyel() {
-    if (!("IntersectionObserver" in window)) {
-        document.querySelectorAll(".felbukkan").forEach(el => el.classList.add("latszik"));
-        return;
-    }
-    if (!megfigyelo) {
-        megfigyelo = new IntersectionObserver(bejegyzesek => bejegyzesek.forEach(b => {
-            if (b.isIntersecting) { b.target.classList.add("latszik"); megfigyelo.unobserve(b.target); }
-        }), { threshold: 0.12 });
-    }
-    document.querySelectorAll(".felbukkan:not(.latszik)").forEach(el => megfigyelo.observe(el));
-}
 
 function utvonal() {
     Mez3D.leallit();
@@ -538,10 +373,6 @@ function utvonal() {
     else if (nev === "cart") kosarOldal();
     else fooldal();
     document.getElementById("hamburger").classList.remove("nyitva");
-    oldal.classList.remove("belep");
-    void oldal.offsetWidth;
-    oldal.classList.add("belep");
-    figyel();
     window.scrollTo(0, 0);
 }
 

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matchwear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow+Condensed:wght@700;800&family=Oswald:wght@700&family=Saira+Condensed:wght@700&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/uj.css">
+    <script>
+        // a mentett téma már az oldal megjelenése előtt beáll, így nem villan fel a másik
+        document.documentElement.dataset.tema = localStorage.getItem("mw_tema") === '"vilagos"' ? "vilagos" : "sotet";
+    </script>
+</head>
+<body>
+    <header class="fejlec" id="fejlec">
+        <div class="fejlec-belso">
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+            <a href="#home" class="logo">MATCHWEAR<i></i></a>
+            <nav class="menu" id="menu" data-csuszka>
+                <a href="#home" data-nav="home" data-i18n="nav_home"></a>
+                <a href="#shirts" data-nav="shirts" data-i18n="nav_shirts"></a>
+                <a href="#editor/2" data-nav="editor" data-i18n="nav_3d"></a>
+            </nav>
+            <label class="kereso">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input type="text" id="kereso" data-i18n-ph="search_ph">
+            </label>
+            <div class="nyelv" id="nyelvvalto" data-csuszka>
+                <button data-lang="en">EN</button><button data-lang="hu">HU</button>
+            </div>
+            <button class="tema-gomb" id="temaGomb">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+            </button>
+            <a href="#cart" class="kosar-ikon" aria-label="Cart"><span data-i18n="cart"></span><b id="kosarSzam">0</b></a>
+        </div>
+    </header>
+
+    <main id="oldal"></main>
+
+    <footer class="lablec">
+        <div class="lablec-racs">
+            <div>
+                <p class="lablec-szoveg" data-i18n="footer_text"></p>
+                <p class="mono halvany">Kovács Csaba, Lauly Levente, Gondoss Balázs</p>
+            </div>
+            <div>
+                <h4 class="mono" data-i18n="footer_shop"></h4>
+                <a href="#shirts" data-i18n="nav_shirts"></a>
+                <a href="#editor/2" data-i18n="nav_3d"></a>
+                <a href="#cart" data-i18n="cart"></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="uzenet" id="uzenet" role="status" aria-live="polite"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="../js/adatok.js"></script>
+    <script src="../js/kozos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="../js/mez3d.js"></script>
+    <script src="modell/babu-adat.js?v=5"></script>
+    <script src="js/uj.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+Próbababu forrása
+=================
+
+Alapmodell: "Character Mannequin Male", készítője: muh.nurzidan
+https://sketchfab.com/3d-models/character-mannequin-male-41e10234ae604060964d137480e7f996
+Licenc: Creative Commons Attribution 4.0 (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Módosítások (Blender 5.2): a csontváz eltávolítva, a tükrözés és simítás véglegesítve,
+1,88 egység magasra méretezve; a mez, a nadrág, a sportszár és a cipő a bábu testéből készült,
+a mez törzse körbetekert textúra-koordinátát kapott (elöl középen u=0, hátul u=0,5),
+egyenletesen, a lapos, ovális formához igazítva (v = (magasság - 0,83) / 0,87).
+A feliratok elrendezését ehhez a bábuhoz a js/mez3d.js rajzolja (meretekGlb), valódi méretekben
+(címer és logó 10 cm-re a középtől, név kb. 5 cm, szám kb. 18 cm magas).
+
+babu.blend: a szerkeszthető forrásfájl
+babu.glb:   a modell glTF formátumban
+babu-adat.js: ugyanez base64-ben, ezt tölti be az oldal (így szerver nélkül is működik)
+beagyaz.py: a babu.glb módosítása után ezzel kell újra elkészíteni a babu-adat.js-t
+            (és az index.html-ben a babu-adat.js?v= számát eggyel növelni)
